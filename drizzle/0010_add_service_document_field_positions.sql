@@ -1,0 +1,1 @@
+ALTER TABLE "services" ADD COLUMN "document_field_positions" jsonb;

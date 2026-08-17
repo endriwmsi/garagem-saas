@@ -1,0 +1,1 @@
+ALTER TABLE "instance_settings" ADD COLUMN "trial_duration_days" integer DEFAULT 7 NOT NULL;

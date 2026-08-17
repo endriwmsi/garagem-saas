@@ -1,0 +1,300 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1784576948004,
+      "tag": "0000_init_auth_rbac",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1784577390177,
+      "tag": "0001_fix_referral_code_unique_constraint",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1784579082306,
+      "tag": "0002_add_catalog_services_form_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1784579953339,
+      "tag": "0003_add_solicitacoes_acoes_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1784594435586,
+      "tag": "0004_simplify_form_field_type_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1784599118019,
+      "tag": "0005_add_commissions_withdrawals_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1784601241856,
+      "tag": "0006_add_subscription_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1784636607680,
+      "tag": "0007_add_inactivity_notice",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1784637521705,
+      "tag": "0008_add_announcements_changelog_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1784654993789,
+      "tag": "0009_add_service_signature_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1784656083100,
+      "tag": "0010_add_service_document_field_positions",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1784675760877,
+      "tag": "0011_add_service_acao_planilha_flags",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1784682196280,
+      "tag": "0012_add_pix_charge",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1784682226592,
+      "tag": "0013_drop_asaas_service_request_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1784763925599,
+      "tag": "0014_add_subscription_woovi_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1784763952772,
+      "tag": "0015_drop_subscription_asaas_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1784819471892,
+      "tag": "0016_add_plan_benefits",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1784825964039,
+      "tag": "0017_add_subscription_pix_automatic_approved_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1784828407436,
+      "tag": "0018_add_subscription_upfront_pix_charge",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1784829000962,
+      "tag": "0019_drop_subscription_woovi_pix_automatic_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1784831213363,
+      "tag": "0020_add_subscription_notification_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1785159476127,
+      "tag": "0021_add_push_subscription",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1785357035172,
+      "tag": "0022_add_licence_cycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1785519151117,
+      "tag": "0023_alter_instance_settings_table_to_add_trial_duration_days_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1785605809424,
+      "tag": "0024_add_service_cost-changed_notification_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1785620311706,
+      "tag": "0025_add_baixas_iniciadas_and_started_status_to_service_request_customer_and_status_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1785687167638,
+      "tag": "0026_add_acao_payment_pending_notification_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1785770246815,
+      "tag": "0027_add_announcement_type_and_service_icon",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1785774590672,
+      "tag": "0028_add_ad_banner_carousel_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1785790361951,
+      "tag": "0029_add_video_aula_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1785790663428,
+      "tag": "0030_add_video_aula_seat_only_column",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1785865731004,
+      "tag": "0031_add_expired_status_to_commission_status_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1785940030468,
+      "tag": "0032_add_is_default_column_to_plan_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1785947295374,
+      "tag": "0033_add_pending_plan_id_column_to_subscription_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1786068141054,
+      "tag": "0034_add_service_document_template_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1786456200704,
+      "tag": "0035_make_service_request_customer_identity_nullable",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1786557897791,
+      "tag": "0036_add_service_warning_message",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1786577492572,
+      "tag": "0037_add_payment_gateway_config",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1786578539400,
+      "tag": "0038_drop_subscription_woovi_customer_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1786631178413,
+      "tag": "0039_add_refund_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1786654041189,
+      "tag": "0040_add_service_plan_availability_and_referral_pricing",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1786731393350,
+      "tag": "0041_add_em_analise_aprovado_reprovado_to_customer_status",
+      "breakpoints": true
+    }
+  ]
+}

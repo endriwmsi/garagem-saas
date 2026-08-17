@@ -1,0 +1,2 @@
+ALTER TABLE "subscription" ADD COLUMN "pending_plan_id" text;--> statement-breakpoint
+ALTER TABLE "subscription" ADD CONSTRAINT "subscription_pending_plan_id_plan_id_fk" FOREIGN KEY ("pending_plan_id") REFERENCES "public"."plan"("id") ON DELETE no action ON UPDATE no action;

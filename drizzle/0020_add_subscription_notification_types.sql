@@ -1,0 +1,2 @@
+ALTER TYPE "public"."notification_type" ADD VALUE 'subscription_expiring' BEFORE 'system';--> statement-breakpoint
+ALTER TYPE "public"."notification_type" ADD VALUE 'subscription_expired' BEFORE 'system';

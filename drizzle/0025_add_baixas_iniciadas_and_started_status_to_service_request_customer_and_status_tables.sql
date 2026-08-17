@@ -1,0 +1,2 @@
+ALTER TYPE "public"."service_request_customer_status" ADD VALUE 'baixas_iniciadas' BEFORE 'baixas_completas';--> statement-breakpoint
+ALTER TYPE "public"."service_request_status" ADD VALUE 'started' BEFORE 'completed';

@@ -1,0 +1,1 @@
+ALTER TABLE "services" ADD COLUMN "document_template_url" text;
