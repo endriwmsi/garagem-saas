@@ -4,15 +4,12 @@ import { logAudit } from "#/core/auth/audit";
 import { authMiddleware, requirePermission } from "#/core/auth/middleware";
 import { setCachedRolePermissions } from "#/core/cache";
 import { db, schema } from "#/core/db";
-import { requireValidLicense } from "#/core/license/index";
 import { updateRoleSchema } from "../schemas/role";
 
 export const updateRole = createServerFn({ method: "POST" })
 	.middleware([authMiddleware, requirePermission("seats:manage")])
 	.validator(updateRoleSchema)
 	.handler(async ({ data, context }) => {
-		await requireValidLicense();
-
 		const [existing] = await db
 			.select({ isSystem: schema.role.isSystem })
 			.from(schema.role)

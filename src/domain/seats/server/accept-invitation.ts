@@ -44,6 +44,9 @@ export const acceptInvitation = createServerFn({ method: "POST" })
 				email: invitation.email,
 				password: data.password,
 				name: data.name,
+				// Campo do plugin `username` — Better Auth valida unicidade e
+				// normaliza (lowercase) antes de gravar.
+				username: data.username,
 			},
 		});
 
@@ -59,6 +62,12 @@ export const acceptInvitation = createServerFn({ method: "POST" })
 				roleId: invitation.roleId,
 			})
 			.where(eq(schema.user.id, signUpResult.user.id));
+
+		// Extensão 1:1 de dados de emprego — nasce vazia, RH preenche
+		// salário/valor-hora depois em `/gerenciar-equipe`.
+		await db.insert(schema.funcionario).values({
+			userId: signUpResult.user.id,
+		});
 
 		await db
 			.update(schema.seatInvitation)

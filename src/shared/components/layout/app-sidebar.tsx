@@ -10,7 +10,6 @@ import {
 } from "#/shared/components/ui/sidebar";
 import { Logo } from "./logo";
 import { NavMain } from "./nav-main";
-import { NavPromoCard } from "./nav-promo-card";
 import { NavSecondary } from "./nav-secondary";
 import { NavUser } from "./nav-user";
 
@@ -61,7 +60,6 @@ export function AppSidebar({ user }: AppSidebarProps) {
 			<SidebarContent className="no-scrollbar justify-between group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center">
 				<NavMain />
 				<div className="flex flex-col">
-					<NavPromoCard />
 					<NavSecondary />
 				</div>
 			</SidebarContent>

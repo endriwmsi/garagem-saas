@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { asc, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { authMiddleware, requirePermission } from "#/core/auth/middleware";
 import { db, schema } from "#/core/db";
 
@@ -17,18 +17,5 @@ export const getService = createServerFn({ method: "GET" })
 			throw new Error("Serviço não encontrado.");
 		}
 
-		const fields = await db
-			.select()
-			.from(schema.formField)
-			.where(eq(schema.formField.serviceId, id))
-			.orderBy(asc(schema.formField.order));
-
-		const planRows = service.availableToAllPlans
-			? []
-			: await db
-					.select({ planId: schema.servicePlan.planId })
-					.from(schema.servicePlan)
-					.where(eq(schema.servicePlan.serviceId, id));
-
-		return { service, fields, planIds: planRows.map((row) => row.planId) };
+		return service;
 	});

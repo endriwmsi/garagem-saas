@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { usePublishedChangelogs } from "#/domain/changelog/hooks/use-changelog";
 
 export const Route = createFileRoute("/(public)/changelog/")({
@@ -25,15 +25,6 @@ function ChangelogPublicPage() {
 					Atualizações e melhorias da plataforma.
 				</p>
 			</div>
-
-			<nav className="flex gap-4 text-sm text-muted-foreground">
-				<Link to="/consulta-publica" className="hover:underline">
-					Consulta pública
-				</Link>
-				<Link to="/feedback" className="hover:underline">
-					Feedback
-				</Link>
-			</nav>
 
 			<div className="space-y-6">
 				{changelogsQuery.data?.map((entry) => (

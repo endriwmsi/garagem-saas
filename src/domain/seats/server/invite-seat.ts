@@ -3,8 +3,6 @@ import { eq } from "drizzle-orm";
 import { logAudit } from "#/core/auth/audit";
 import { authMiddleware, requirePermission } from "#/core/auth/middleware";
 import { db, schema } from "#/core/db";
-import { requireSeatCapacity } from "#/core/license/capacity";
-import { requireValidLicense } from "#/core/license/index";
 import { seatInviteEmail } from "#/shared/lib/email-templates";
 import { requireEnv } from "#/shared/lib/env";
 import { sendEmail } from "#/shared/lib/resend";
@@ -17,9 +15,6 @@ export const inviteSeat = createServerFn({ method: "POST" })
 	.middleware([authMiddleware, requirePermission("seats:manage")])
 	.validator(inviteSeatSchema)
 	.handler(async ({ data, context }) => {
-		await requireValidLicense();
-		await requireSeatCapacity();
-
 		const [role] = await db
 			.select({ id: schema.role.id })
 			.from(schema.role)

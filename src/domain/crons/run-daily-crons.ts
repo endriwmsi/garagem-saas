@@ -1,8 +1,5 @@
-import { checkAcaoPaymentPending } from "./check-acao-payment-pending";
-import { checkLicenseCycle } from "./check-license-cycle";
-import { checkSubscriptionExpiration } from "./check-subscription-expiration";
-import { checkUserInactivity } from "./check-user-inactivity";
-import { promoteCommissions } from "./promote-commissions";
+import { checkAniversarioCliente } from "./check-aniversario-cliente";
+import { checkManutencaoRecorrente } from "./check-manutencao-recorrente";
 
 /**
  * Ponto de entrada único chamado pelo `scheduled()` do Worker (seção 9).
@@ -12,11 +9,8 @@ import { promoteCommissions } from "./promote-commissions";
  */
 export async function runDailyCrons(): Promise<void> {
 	const jobs: Array<{ name: string; run: () => Promise<unknown> }> = [
-		{ name: "promote-commissions", run: promoteCommissions },
-		{ name: "check-subscription-expiration", run: checkSubscriptionExpiration },
-		{ name: "check-user-inactivity", run: checkUserInactivity },
-		{ name: "check-license-cycle", run: checkLicenseCycle },
-		{ name: "check-acao-payment-pending", run: checkAcaoPaymentPending },
+		{ name: "aniversario-cliente", run: checkAniversarioCliente },
+		{ name: "manutencao-recorrente", run: checkManutencaoRecorrente },
 	];
 
 	for (const job of jobs) {

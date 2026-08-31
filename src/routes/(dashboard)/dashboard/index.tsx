@@ -1,43 +1,57 @@
+import {
+	IconCalendarTime,
+	IconCash,
+	IconClipboardCheck,
+	IconClipboardList,
+	IconReceipt2,
+} from "@tabler/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
+import { AnnouncementsCard } from "#/domain/dashboard/components/announcements-card";
+import { StatCard } from "#/domain/dashboard/components/stat-card";
 import {
-	MemberDashboard,
-	type MemberMetrics,
-} from "#/domain/dashboard/components/member-dashboard";
-import {
-	SeatDashboard,
-	type SeatMetrics,
-} from "#/domain/dashboard/components/seat-dashboard";
-import { useDashboardMetrics } from "#/domain/dashboard/hooks/use-dashboard";
+	useFaturamentoStats,
+	useOrdensServicoStats,
+} from "#/domain/ordens-servico/hooks/use-ordens-servico";
+import { useMyPermissions } from "#/domain/roles/hooks/use-roles";
 import { PageContainer } from "#/shared/components/layout/page-container";
 import { PageHeader } from "#/shared/components/layout/page-header";
+import { formatCentsToBRL } from "#/shared/lib/utils";
 
 export const Route = createFileRoute("/(dashboard)/dashboard/")({
 	head: () => ({
 		meta: [
-			{ title: "Dashboard — Abyo" },
+			{ title: "Dashboard — Garagem SaaS" },
 			{
 				name: "description",
-				content: "Visão geral da sua conta na plataforma.",
+				content: "Visão geral da oficina.",
 			},
 		],
 	}),
 	component: DashboardPage,
 });
 
-type RawMetrics = NonNullable<ReturnType<typeof useDashboardMetrics>["data"]>;
-
-function isSeatMetrics(data: RawMetrics): data is RawMetrics & SeatMetrics {
-	return data.role === "seat";
-}
-
-function isMemberMetrics(data: RawMetrics): data is RawMetrics & MemberMetrics {
-	return data.role === "member";
-}
-
 function DashboardPage() {
 	const { user } = Route.useRouteContext();
-	const metricsQuery = useDashboardMetrics();
-	const metrics = metricsQuery.data;
+	const permissionsQuery = useMyPermissions();
+	const isOwner = permissionsQuery.data?.isOwner ?? false;
+	const permissions = permissionsQuery.data?.permissions;
+	const canManageConteudo =
+		isOwner || permissions?.conteudo?.includes("manage");
+	const canReadOrdensServico =
+		isOwner || Boolean(permissions?.ordens_servico?.includes("read"));
+	const canReadFinanceiro =
+		isOwner || Boolean(permissions?.financeiro?.includes("read"));
+
+	const statsQuery = useOrdensServicoStats({
+		enabled: permissionsQuery.isSuccess && canReadOrdensServico,
+	});
+	const faturamentoQuery = useFaturamentoStats({
+		enabled: permissionsQuery.isSuccess && canReadFinanceiro,
+	});
+
+	const faturamentoChartData = faturamentoQuery.data?.serieMensal.map(
+		(item) => ({ date: item.mes, value: item.valorCentavos }),
+	);
 
 	return (
 		<PageContainer>
@@ -46,10 +60,65 @@ function DashboardPage() {
 				description="Bem-vindo à plataforma."
 			/>
 
-			{metrics && isSeatMetrics(metrics) && <SeatDashboard metrics={metrics} />}
-			{metrics && isMemberMetrics(metrics) && (
-				<MemberDashboard metrics={metrics} referralCode={user.referralCode} />
+			{(canReadOrdensServico || canReadFinanceiro) && (
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					{canReadOrdensServico && (
+						<>
+							<StatCard
+								title="Ordens de serviço"
+								value={statsQuery.data?.total ?? "—"}
+								icon={IconClipboardList}
+								subtext="Total cadastradas"
+							/>
+							<StatCard
+								title="Em andamento"
+								value={statsQuery.data?.emAndamento ?? "—"}
+								icon={IconCalendarTime}
+								subtext={
+									statsQuery.data
+										? `${statsQuery.data.atrasadas} atrasada(s)`
+										: undefined
+								}
+							/>
+							<StatCard
+								title="Entregues"
+								value={statsQuery.data?.entregues ?? "—"}
+								icon={IconClipboardCheck}
+								subtext="No estágio final do funil"
+							/>
+						</>
+					)}
+					{canReadFinanceiro && (
+						<StatCard
+							title="Faturamento do mês"
+							value={formatCentsToBRL(
+								faturamentoQuery.data?.faturamentoMesCentavos ?? 0,
+							)}
+							icon={IconCash}
+							chartData={faturamentoChartData}
+							chartValueLabel="Faturamento"
+							chartValueFormatter={formatCentsToBRL}
+						/>
+					)}
+				</div>
 			)}
+
+			{canReadFinanceiro && (
+				<StatCard
+					title="Faturamento total"
+					value={formatCentsToBRL(
+						faturamentoQuery.data?.faturamentoTotalCentavos ?? 0,
+					)}
+					icon={IconReceipt2}
+					orientation="horizontal"
+					className="w-full"
+				/>
+			)}
+
+			<AnnouncementsCard
+				className="min-h-72"
+				canManage={Boolean(canManageConteudo)}
+			/>
 		</PageContainer>
 	);
 }

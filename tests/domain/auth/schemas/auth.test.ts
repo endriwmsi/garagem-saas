@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
 	forgotPasswordSchema,
 	loginSchema,
-	registerSchema,
 	resetPasswordSchema,
 	verifyEmailSchema,
 	verifyEmailSearchSchema,
@@ -11,15 +10,23 @@ import {
 describe("loginSchema", () => {
 	it("aceita e-mail e senha válidos", () => {
 		const result = loginSchema.safeParse({
-			email: "user@example.com",
+			identifier: "user@example.com",
 			password: "qualquer",
 		});
 		expect(result.success).toBe(true);
 	});
 
-	it("rejeita e-mail inválido", () => {
+	it("aceita username e senha válidos", () => {
 		const result = loginSchema.safeParse({
-			email: "não-é-email",
+			identifier: "joao.mecanico",
+			password: "qualquer",
+		});
+		expect(result.success).toBe(true);
+	});
+
+	it("rejeita identifier vazio", () => {
+		const result = loginSchema.safeParse({
+			identifier: "",
 			password: "qualquer",
 		});
 		expect(result.success).toBe(false);
@@ -27,101 +34,10 @@ describe("loginSchema", () => {
 
 	it("rejeita senha vazia", () => {
 		const result = loginSchema.safeParse({
-			email: "user@example.com",
+			identifier: "user@example.com",
 			password: "",
 		});
 		expect(result.success).toBe(false);
-	});
-});
-
-const validRegisterInput = {
-	name: "Fulano da Silva",
-	email: "fulano@example.com",
-	password: "12345678",
-	confirmPassword: "12345678",
-	phone: "11999999999",
-	cpf: "12345678901",
-	cnpj: "12345678901234",
-	street: "Rua A",
-	number: "100",
-	neighborhood: "Centro",
-	city: "São Paulo",
-	cep: "01001000",
-};
-
-describe("registerSchema", () => {
-	it("aceita cadastro completo válido", () => {
-		const result = registerSchema.safeParse(validRegisterInput);
-		expect(result.success).toBe(true);
-	});
-
-	it("rejeita quando senhas não coincidem, apontando o erro em confirmPassword", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			confirmPassword: "outra-senha",
-		});
-		expect(result.success).toBe(false);
-		if (!result.success) {
-			expect(result.error.issues[0]?.path).toEqual(["confirmPassword"]);
-		}
-	});
-
-	it("rejeita senha menor que 8 caracteres", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			password: "1234567",
-			confirmPassword: "1234567",
-		});
-		expect(result.success).toBe(false);
-	});
-
-	it("rejeita nome menor que 2 caracteres", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			name: "F",
-		});
-		expect(result.success).toBe(false);
-	});
-
-	it("rejeita e-mail inválido", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			email: "invalido",
-		});
-		expect(result.success).toBe(false);
-	});
-
-	it("rejeita CPF com tamanho diferente de 11", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			cpf: "123",
-		});
-		expect(result.success).toBe(false);
-	});
-
-	it("rejeita CNPJ com tamanho diferente de 14", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			cnpj: "123",
-		});
-		expect(result.success).toBe(false);
-	});
-
-	it("rejeita CEP com tamanho diferente de 8", () => {
-		const result = registerSchema.safeParse({
-			...validRegisterInput,
-			cep: "123",
-		});
-		expect(result.success).toBe(false);
-	});
-
-	it("aceita sem complement e sem referredBy (campos opcionais)", () => {
-		const { complement, referredBy, ...rest } = validRegisterInput as Record<
-			string,
-			unknown
-		>;
-		const result = registerSchema.safeParse(rest);
-		expect(result.success).toBe(true);
 	});
 });
 

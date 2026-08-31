@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { eq } from "drizzle-orm";
 import { auth } from "#/core/auth/config";
 import { db, schema } from "#/core/db";
-import { seedDefaultRoles } from "#/core/db/seed";
+import { seedDefaultEstagios, seedDefaultRoles } from "#/core/db/seed";
 import { createOwnerSchema } from "../schemas/create-owner";
 
 /**
@@ -30,11 +30,14 @@ export const createOwner = createServerFn({ method: "POST" })
 			throw new Error("Falha ao semear as roles padrão da instalação.");
 		}
 
+		await seedDefaultEstagios();
+
 		const signUpResult = await auth.api.signUpEmail({
 			body: {
 				email: data.email,
 				password: data.password,
 				name: data.name,
+				username: data.username,
 			},
 		});
 
@@ -51,6 +54,10 @@ export const createOwner = createServerFn({ method: "POST" })
 				roleId: ownerRole.id,
 			})
 			.where(eq(schema.user.id, signUpResult.user.id));
+
+		await db.insert(schema.funcionario).values({
+			userId: signUpResult.user.id,
+		});
 
 		await db.insert(schema.instanceSettings).values({
 			companyName: data.companyName,

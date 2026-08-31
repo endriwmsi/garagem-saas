@@ -12,7 +12,7 @@ export function NewServiceAnnouncementItem(
 	return (
 		<AnnouncementItem {...props} config={announcementTypeConfig.new_service}>
 			<Link
-				to="/servicos"
+				to="/gerenciar-servicos"
 				className="inline-flex items-center gap-1 text-xs font-medium text-purple-500 hover:underline"
 			>
 				Ver serviços

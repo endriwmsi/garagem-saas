@@ -19,6 +19,14 @@ import { Input } from "#/shared/components/ui/input";
 
 const acceptFormSchema = z.object({
 	name: z.string().min(2, "Informe seu nome."),
+	username: z
+		.string()
+		.min(3, "O usuário precisa ter pelo menos 3 caracteres.")
+		.max(30, "O usuário pode ter no máximo 30 caracteres.")
+		.regex(
+			/^[a-zA-Z0-9_.]+$/,
+			"Use apenas letras, números, ponto e underscore.",
+		),
 	password: z.string().min(8, "A senha precisa ter pelo menos 8 caracteres."),
 });
 type AcceptFormInput = z.infer<typeof acceptFormSchema>;
@@ -29,7 +37,7 @@ export const Route = createFileRoute("/(public)/convite/$token/")({
 	},
 	head: () => ({
 		meta: [
-			{ title: "Aceitar convite — Abyo" },
+			{ title: "Aceitar convite — Garagem SaaS" },
 			{
 				name: "description",
 				content: "Aceite o convite para fazer parte da equipe.",
@@ -48,7 +56,7 @@ function ConvitePage() {
 
 	const form = useForm<AcceptFormInput>({
 		resolver: zodResolver(acceptFormSchema),
-		defaultValues: { name: "", password: "" },
+		defaultValues: { name: "", username: "", password: "" },
 	});
 
 	if (!invitation) {
@@ -99,6 +107,23 @@ function ConvitePage() {
 									<FormLabel>Nome</FormLabel>
 									<FormControl>
 										<Input autoComplete="name" {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name="username"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Usuário</FormLabel>
+									<FormControl>
+										<Input
+											autoComplete="username"
+											placeholder="ex: joao.mecanico"
+											{...field}
+										/>
 									</FormControl>
 									<FormMessage />
 								</FormItem>

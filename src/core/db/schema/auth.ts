@@ -15,6 +15,12 @@ export const user = pgTable("user", {
 	emailVerified: boolean().notNull().default(false),
 	image: text(),
 
+	// Login alternativo por username (plugin `username` do Better Auth) — o
+	// próprio Better Auth normaliza `username` (lowercase) e mantém
+	// `displayUsername` com a grafia original digitada.
+	username: text().unique(),
+	displayUsername: text(),
+
 	// Dados cadastrais (seção 5.1)
 	phone: text(),
 	cpf: text().unique(),
@@ -37,12 +43,6 @@ export const user = pgTable("user", {
 	banned: boolean().notNull().default(false),
 	banReason: text(),
 	banExpires: timestamp({ withTimezone: true }),
-
-	// Rede de indicação e comissões (seção 5.7)
-	referralCode: text().notNull().unique(),
-	referredBy: text(),
-	commissionsSuspended: boolean().notNull().default(false),
-	pixKey: text(),
 
 	lastLoginAt: timestamp({ withTimezone: true }),
 	lastSeenChangelogAt: timestamp({ withTimezone: true }),

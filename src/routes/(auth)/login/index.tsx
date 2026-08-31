@@ -20,7 +20,7 @@ import { PasswordInput } from "#/shared/components/ui/password-input";
 export const Route = createFileRoute("/(auth)/login/")({
 	head: () => ({
 		meta: [
-			{ title: "Entrar — Abyo" },
+			{ title: "Entrar — Garagem SaaS" },
 			{
 				name: "description",
 				content: "Entre na sua conta para acessar a plataforma.",
@@ -30,24 +30,45 @@ export const Route = createFileRoute("/(auth)/login/")({
 	component: LoginPage,
 });
 
+// Heurística simples: se tem "@", trata como e-mail; senão, username. Não
+// precisa ser perfeita — só decide qual endpoint do Better Auth chamar.
+function isEmailLike(identifier: string): boolean {
+	return identifier.includes("@");
+}
+
 function LoginPage() {
 	const navigate = useNavigate();
 
 	const form = useForm<LoginInput>({
 		resolver: zodResolver(loginSchema),
-		defaultValues: { email: "", password: "" },
+		defaultValues: { identifier: "", password: "" },
 	});
 
 	async function onSubmit(values: LoginInput) {
-		const { data, error } = await authClient.signIn.email(values);
+		const identifier = values.identifier.trim();
+		const asEmail = isEmailLike(identifier);
+
+		const { data, error } = asEmail
+			? await authClient.signIn.email({
+					email: identifier,
+					password: values.password,
+				})
+			: await authClient.signIn.username({
+					username: identifier,
+					password: values.password,
+				});
 
 		if (error) {
 			if (error.code === "EMAIL_NOT_VERIFIED") {
 				toast.error("Confirme seu e-mail antes de entrar.");
-				await navigate({
-					to: "/verify-email",
-					search: { name: "", email: values.email },
-				});
+				if (asEmail) {
+					await navigate({
+						to: "/verify-email",
+						search: { name: "", email: identifier },
+					});
+				} else {
+					toast.message("Verifique seu e-mail para o código de confirmação.");
+				}
 				return;
 			}
 
@@ -85,12 +106,12 @@ function LoginPage() {
 
 					<FormField
 						control={form.control}
-						name="email"
+						name="identifier"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>E-mail</FormLabel>
+								<FormLabel>E-mail ou usuário</FormLabel>
 								<FormControl>
-									<Input type="email" autoComplete="email" {...field} />
+									<Input autoComplete="username" {...field} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -124,13 +145,6 @@ function LoginPage() {
 					>
 						Entrar
 					</Button>
-				</div>
-
-				<div className="text-center text-sm text-muted-foreground">
-					Não tem uma conta?{" "}
-					<Link to="/register" className="underline text-primary">
-						Crie uma aqui!
-					</Link>
 				</div>
 			</form>
 		</Form>

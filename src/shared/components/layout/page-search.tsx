@@ -1,12 +1,8 @@
 import { IconSearch } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { authClient } from "#/core/auth/client";
 import { hasPermission } from "#/core/auth/permissions";
-import {
-	MEMBER_NAV_ITEMS,
-	SEAT_NAV_ITEMS,
-} from "#/domain/dashboard/lib/constants";
+import { NAV_ITEMS } from "#/domain/dashboard/lib/constants";
 import { useMyPermissions } from "#/domain/roles/hooks/use-roles";
 import { Button } from "#/shared/components/ui/button";
 import {
@@ -23,20 +19,13 @@ export function PageSearch() {
 	const [open, setOpen] = useState(false);
 	const navigate = useNavigate();
 
-	const { data: session } = authClient.useSession();
-	const isSeat = session?.user.accountType === "seat";
 	const permissionsQuery = useMyPermissions();
 
-	const items = isSeat
-		? SEAT_NAV_ITEMS.filter((item) => {
-				if (!item.permission) return true;
-				if (permissionsQuery.data?.isOwner) return true;
-				return hasPermission(
-					permissionsQuery.data?.permissions,
-					item.permission,
-				);
-			})
-		: MEMBER_NAV_ITEMS;
+	const items = NAV_ITEMS.filter((item) => {
+		if (!item.permission) return true;
+		if (permissionsQuery.data?.isOwner) return true;
+		return hasPermission(permissionsQuery.data?.permissions, item.permission);
+	});
 
 	useEffect(() => {
 		function onKeyDown(event: KeyboardEvent) {

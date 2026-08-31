@@ -1,6 +1,6 @@
 import { APIError, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { emailOTP } from "better-auth/plugins";
+import { emailOTP, username } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { eq } from "drizzle-orm";
 import { db, schema } from "#/core/db";
@@ -9,7 +9,6 @@ import {
 	resetPasswordEmail,
 } from "#/shared/lib/email-templates";
 import { sendEmail } from "#/shared/lib/resend";
-import { generateReferralCode } from "./referral-code";
 
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
@@ -20,19 +19,16 @@ export const auth = betterAuth({
 		transaction: false,
 	}),
 
-	// Toda criação de sessão (login ou cadastro) atualiza `lastLoginAt` e
-	// reinicia o relógio de inatividade (seção 5.9) — apaga os avisos do
-	// ciclo encerrado para o próximo ciclo, se vier a ocorrer, gerar avisos
-	// de novo.
+	// Toda criação de sessão (login ou cadastro) atualiza `lastLoginAt`.
 	databaseHooks: {
 		session: {
 			create: {
-				// Bloqueia a criação da sessão (login) enquanto o cadastro não foi
-				// aprovado por um seat (seção 5.1). Roda depois da senha já ter
-				// sido validada pelo Better Auth, então não abre brecha de
-				// enumeração de e-mail. `autoSignIn: false` abaixo garante que o
-				// cadastro público (`register-member.ts`) nunca passa por aqui
-				// antes da aprovação.
+				// Bloqueia a criação da sessão (login) enquanto a conta não foi
+				// aprovada. Roda depois da senha já ter sido validada pelo Better
+				// Auth, então não abre brecha de enumeração de e-mail. Hoje só
+				// existe o fluxo de convite de equipe (`accept-invitation.ts`), que
+				// já cria a conta com `approved: true` — esta trava fica como
+				// segunda linha de defesa, sem custo de manter.
 				before: async (session) => {
 					const [user] = await db
 						.select({ approved: schema.user.approved })
@@ -52,9 +48,6 @@ export const auth = betterAuth({
 						.update(schema.user)
 						.set({ lastLoginAt: new Date() })
 						.where(eq(schema.user.id, session.userId));
-					await db
-						.delete(schema.inactivityNotice)
-						.where(eq(schema.inactivityNotice.userId, session.userId));
 				},
 			},
 		},
@@ -70,11 +63,9 @@ export const auth = betterAuth({
 
 	emailAndPassword: {
 		enabled: true,
-		// Cadastro público nunca loga automaticamente (seção 4/5.7) — member
-		// fica pendente até aprovação de um seat; `register-member.ts` já conta
-		// com isso pra redirecionar pra `/cadastro-completo` em vez do
-		// dashboard. Também evita que o hook de aprovação acima quebre o
-		// cadastro em si (toda conta nova nasce com `approved: false`).
+		// Sem login automático após `signUpEmail` — evita que o hook de
+		// aprovação acima quebre a própria criação da conta antes da
+		// verificação de e-mail acontecer (ver `accept-invitation.ts`).
 		autoSignIn: false,
 		sendResetPassword: async ({ user, url }) => {
 			await sendEmail({ to: user.email, ...resetPasswordEmail({ url }) });
@@ -89,9 +80,9 @@ export const auth = betterAuth({
 	session: {
 		cookieCache: {
 			enabled: true,
-			// Curto de propósito (seção 9.2): banimento, troca de role ou
-			// suspensão de comissões precisam refletir rápido, sem esperar o
-			// invalidate explícito de sessão cobrir todos os casos.
+			// Curto de propósito: banimento ou troca de role precisam refletir
+			// rápido, sem esperar o invalidate explícito de sessão cobrir todos
+			// os casos.
 			maxAge: 90,
 		},
 	},
@@ -141,25 +132,6 @@ export const auth = betterAuth({
 			banReason: { type: "string", required: false, input: false },
 			banExpires: { type: "date", required: false, input: false },
 
-			// Rede de indicação (seção 5.7) — referralCode é gerado no signup;
-			// referredBy é o único campo de rede que o próprio usuário informa
-			// (o código de quem o indicou).
-			referralCode: {
-				type: "string",
-				required: true,
-				input: false,
-				defaultValue: () => generateReferralCode(),
-			},
-
-			referredBy: { type: "string", required: false },
-			commissionsSuspended: {
-				type: "boolean",
-				required: true,
-				input: false,
-				defaultValue: false,
-			},
-			pixKey: { type: "string", required: false },
-
 			lastLoginAt: { type: "date", required: false, input: false },
 			lastSeenChangelogAt: { type: "date", required: false, input: false },
 		},
@@ -168,9 +140,10 @@ export const auth = betterAuth({
 	plugins: [
 		// Confirmação de e-mail por código OTP (tela `/verify-email`).
 		// `sendVerificationOnSignUp` dispara o envio automaticamente logo após
-		// `auth.api.signUpEmail` (usado em `register-member.ts`) — o cadastro só
-		// fica utilizável (login libera com `requireEmailVerification` acima)
-		// depois que o dono do e-mail confirma o código.
+		// `auth.api.signUpEmail` (usado em `accept-invitation.ts`, quando um
+		// convite de equipe é aceito) — o login só libera (seção
+		// `requireEmailVerification` acima) depois que o dono do e-mail
+		// confirma o código.
 		emailOTP({
 			sendVerificationOnSignUp: true,
 			async sendVerificationOTP({ email, otp, type }) {
@@ -180,6 +153,9 @@ export const auth = betterAuth({
 				await sendEmail({ to: email, ...emailVerificationOtpEmail({ otp }) });
 			},
 		}),
+		// Login alternativo por username, além de e-mail/senha — `/login`
+		// decide qual endpoint chamar conforme o formato do que foi digitado.
+		username(),
 		tanstackStartCookies(),
 	],
 });

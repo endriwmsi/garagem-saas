@@ -12,38 +12,14 @@ function allPermissions(): Permissions {
 	);
 }
 
-function allExcept(...resources: Array<keyof typeof statements>): Permissions {
-	const permissions = allPermissions();
-	for (const resource of resources) {
-		delete permissions[resource];
-	}
-	return permissions;
-}
-
-function readOnlyPermissions(): Permissions {
-	return Object.fromEntries(
-		Object.entries(statements).map(([resource, actions]) => [
-			resource,
-			(actions as readonly string[]).includes("read") ? ["read"] : [],
-		]),
-	);
-}
-
-// Roles padrão (seção 5.2) — isSystem: true, não editáveis via CRUD de roles
-// (Fase 3). Owner/Admin/Visualizador usam os helpers acima (allPermissions,
-// allExcept, readOnlyPermissions) para nunca ficarem desatualizados quando um
-// recurso novo entra em `statements` (core/auth/permissions.ts) — o resultado
-// final de cada um está documentado abaixo por extenso, já que o código só
-// mostra a regra ("tudo, exceto X"), não a lista resultante.
+// Roles padrão da oficina — isSystem: true, não editáveis via CRUD de roles.
+// Owner/Técnico usam allPermissions() para nunca ficarem desatualizados
+// quando um recurso novo entra em `statements`
+// (src/core/auth/permissions.ts); as demais são explícitas porque cada uma
+// cobre só uma fatia do negócio.
 export const DEFAULT_ROLES = [
 	{
 		// allPermissions(): literalmente todo `resource:action` de `statements`.
-		// envios:read/process/export/delete/notify · servicos:read/create/update/delete ·
-		// usuarios:read/approve/update/ban/delete/export · seats:read/manage ·
-		// acoes:read/manage · financeiro:read/approve_withdrawals/manage_coupons ·
-		// fichas:read/process · conteudo:manage · relatorios:read ·
-		// configuracoes:manage · planos:read/manage · assinaturas:manage ·
-		// rede:read/manage_prices
 		name: "Owner",
 		description: "Acesso irrestrito à instalação.",
 		permissions: allPermissions(),
@@ -58,57 +34,55 @@ export const DEFAULT_ROLES = [
 		isSystem: true,
 	},
 	{
-		// allExcept("seats", "configuracoes"): tudo que o Owner tem, MENOS
-		// seats:read/manage (convidar/remover seats é decisão do Owner) e
-		// configuracoes:manage (nome/logo/cor da instalação).
-		name: "Admin",
-		description:
-			"Acesso total, exceto gestão de seats e configurações da instalação.",
-		permissions: allExcept("seats", "configuracoes"),
-		isSystem: true,
-	},
-	{
-		// Explícito (não usa helper): envios:read/process/export/delete/notify ·
-		// fichas:read/process · acoes:read (só acompanha campanhas, não cria/edita)
-		// · usuarios:read (só consulta cadastro, não aprova/bane).
-		name: "Operador",
-		description: "Processa envios e fichas, acompanha campanhas.",
+		// Diagnostica, monta orçamento e executa OS. Vê o cliente/veículo/peça
+		// envolvidos, não vê salário de ninguém nem dados financeiros da
+		// oficina como um todo.
+		name: "Mecânico",
+		description: "Diagnostica, monta orçamento e executa ordens de serviço.",
 		permissions: {
-			envios: [...statements.envios],
-			fichas: [...statements.fichas],
-			acoes: ["read"],
-			usuarios: ["read"],
+			ordens_servico: ["read", "update"],
+			veiculos: ["read"],
+			clientes: ["read"],
+			pecas: ["read"],
+			servicos: ["read"],
 		},
 		isSystem: true,
 	},
 	{
-		// Explícito (não usa helper): financeiro:read/approve_withdrawals/
-		// manage_coupons (aprova saque e cria/edita cupom — os dois recursos
-		// vivem sob "financeiro", não são resources separados) ·
-		// relatorios:read · usuarios:read (consulta, não aprova/bane) ·
-		// planos:read (vê os planos, não cria/edita — isso é Admin/Owner).
+		// equipe:* pra editar cargo/salário/valor-hora; seats:read só pra
+		// enxergar a lista de contas (nome/e-mail/role) — sem seats:manage,
+		// não convida nem desativa ninguém, isso continua exclusivo do Owner.
+		// Não vê OS nem dado financeiro de faturamento da oficina.
+		name: "RH",
+		description: "Gerencia a equipe: cadastro, cargo e remuneração.",
+		permissions: {
+			equipe: [...statements.equipe],
+			seats: ["read"],
+		},
+		isSystem: true,
+	},
+	{
+		// Faturamento/custo da oficina + acompanha OS pra saber o que gerou
+		// receita, sem poder editar a OS em si.
 		name: "Financeiro",
-		description:
-			"Aprova saques, gerencia cupons e acompanha relatórios financeiros.",
+		description: "Acompanha faturamento e custos da oficina.",
 		permissions: {
 			financeiro: [...statements.financeiro],
+			ordens_servico: ["read"],
 			relatorios: ["read"],
-			usuarios: ["read"],
-			planos: ["read"],
 		},
 		isSystem: true,
 	},
 	{
-		// readOnlyPermissions(): para cada resource de `statements` que tem uma
-		// action "read", concede só essa ("write" nunca entra aqui). Resources
-		// sem "read" (ex.: conteudo, que só tem "manage") ficam com []  — ou
-		// seja, Visualizador NÃO acessa o CRUD de changelog/feedback, só o que
-		// tem uma ação de leitura dedicada: envios:read · servicos:read ·
-		// usuarios:read · seats:read · acoes:read · financeiro:read ·
-		// fichas:read · relatorios:read · planos:read · rede:read.
-		name: "Visualizador",
-		description: "Apenas leitura em todos os módulos.",
-		permissions: readOnlyPermissions(),
+		// Peças e saldo de estoque + acompanha OS pra saber o que foi
+		// reservado/baixado.
+		name: "Estoque",
+		description: "Gerencia peças e controle de estoque.",
+		permissions: {
+			pecas: [...statements.pecas],
+			estoque: [...statements.estoque],
+			ordens_servico: ["read"],
+		},
 		isSystem: true,
 	},
 ] as const satisfies ReadonlyArray<{
@@ -119,12 +93,34 @@ export const DEFAULT_ROLES = [
 }>;
 
 /**
- * Semeia as 6 roles padrão da instalação. Só é chamado pelo wizard de setup
+ * Semeia as roles padrão da instalação. Só é chamado pelo wizard de setup
  * (`/setup`), que já garante banco vazio antes — não precisa ser idempotente.
  */
 export async function seedDefaultRoles() {
 	return db
 		.insert(schema.role)
 		.values([...DEFAULT_ROLES])
+		.returning();
+}
+
+// Estágios padrão do funil de OS (Fase 7/8) — a oficina reordena/renomeia
+// depois pela tela de CRM, isso aqui é só o ponto de partida.
+export const DEFAULT_ESTAGIOS = [
+	{ nome: "Recebido", ordem: 0, cor: "#6b7280" },
+	{ nome: "Diagnóstico", ordem: 1, cor: "#3b82f6" },
+	{ nome: "Aguardando aprovação", ordem: 2, cor: "#f59e0b" },
+	{ nome: "Em execução", ordem: 3, cor: "#8b5cf6" },
+	{ nome: "Pronto", ordem: 4, cor: "#10b981", liberaMecanico: true },
+	{ nome: "Entregue", ordem: 5, cor: "#059669" },
+] as const;
+
+/**
+ * Semeia os estágios padrão do funil de OS. Mesma regra de `seedDefaultRoles`
+ * — só roda no wizard `/setup`, banco garantidamente vazio antes.
+ */
+export async function seedDefaultEstagios() {
+	return db
+		.insert(schema.estagioFunil)
+		.values([...DEFAULT_ESTAGIOS])
 		.returning();
 }

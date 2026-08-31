@@ -12,53 +12,41 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as dashboardRouteRouteImport } from './routes/(dashboard)/route'
-import { Route as dashboardadminRouteRouteImport } from './routes/(dashboard)/(admin)/route'
 import { Route as SetupIndexRouteImport } from './routes/setup/index'
-import { Route as authCadastroCompletoIndexRouteImport } from './routes/(auth)/cadastro-completo/index'
 import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index'
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
-import { Route as authRegisterIndexRouteImport } from './routes/(auth)/register/index'
 import { Route as authResetPasswordIndexRouteImport } from './routes/(auth)/reset-password/index'
 import { Route as authVerifyEmailIndexRouteImport } from './routes/(auth)/verify-email/index'
-import { Route as dashboardAulasIndexRouteImport } from './routes/(dashboard)/aulas/index'
+import { Route as dashboardChangelogAdminIndexRouteImport } from './routes/(dashboard)/changelog-admin/index'
 import { Route as dashboardConfiguracoesIndexRouteImport } from './routes/(dashboard)/configuracoes/index'
 import { Route as dashboardDashboardIndexRouteImport } from './routes/(dashboard)/dashboard/index'
-import { Route as dashboardMinhaRedeIndexRouteImport } from './routes/(dashboard)/minha-rede/index'
-import { Route as dashboardSaldoIndexRouteImport } from './routes/(dashboard)/saldo/index'
-import { Route as dashboardServicosIndexRouteImport } from './routes/(dashboard)/servicos/index'
-import { Route as dashboardSolicitacoesIndexRouteImport } from './routes/(dashboard)/solicitacoes/index'
+import { Route as dashboardFeedbackAdminIndexRouteImport } from './routes/(dashboard)/feedback-admin/index'
+import { Route as dashboardGerenciarAutomacoesIndexRouteImport } from './routes/(dashboard)/gerenciar-automacoes/index'
+import { Route as dashboardGerenciarClientesIndexRouteImport } from './routes/(dashboard)/gerenciar-clientes/index'
+import { Route as dashboardGerenciarCrmIndexRouteImport } from './routes/(dashboard)/gerenciar-crm/index'
+import { Route as dashboardGerenciarEquipeIndexRouteImport } from './routes/(dashboard)/gerenciar-equipe/index'
+import { Route as dashboardGerenciarOrdensServicoIndexRouteImport } from './routes/(dashboard)/gerenciar-ordens-servico/index'
+import { Route as dashboardGerenciarPecasIndexRouteImport } from './routes/(dashboard)/gerenciar-pecas/index'
+import { Route as dashboardGerenciarRolesIndexRouteImport } from './routes/(dashboard)/gerenciar-roles/index'
+import { Route as dashboardGerenciarServicosIndexRouteImport } from './routes/(dashboard)/gerenciar-servicos/index'
+import { Route as dashboardGerenciarVeiculosIndexRouteImport } from './routes/(dashboard)/gerenciar-veiculos/index'
+import { Route as dashboardIntegracoesIndexRouteImport } from './routes/(dashboard)/integracoes/index'
+import { Route as dashboardPainelMecanicosIndexRouteImport } from './routes/(dashboard)/painel-mecanicos/index'
 import { Route as publicChangelogIndexRouteImport } from './routes/(public)/changelog/index'
-import { Route as publicConsultaPublicaIndexRouteImport } from './routes/(public)/consulta-publica/index'
-import { Route as publicFeedbackIndexRouteImport } from './routes/(public)/feedback/index'
-import { Route as publicPoliticaDePrivacidadeIndexRouteImport } from './routes/(public)/politica-de-privacidade/index'
-import { Route as publicTermosECondicoesIndexRouteImport } from './routes/(public)/termos-e-condicoes/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as dashboardadminChangelogAdminIndexRouteImport } from './routes/(dashboard)/(admin)/changelog-admin/index'
-import { Route as dashboardadminControleFinanceiroIndexRouteImport } from './routes/(dashboard)/(admin)/controle-financeiro/index'
-import { Route as dashboardadminFeedbackAdminIndexRouteImport } from './routes/(dashboard)/(admin)/feedback-admin/index'
-import { Route as dashboardadminGerenciarAcoesIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-acoes/index'
-import { Route as dashboardadminGerenciarAssociacoesIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-associacoes/index'
-import { Route as dashboardadminGerenciarAulasIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-aulas/index'
-import { Route as dashboardadminGerenciarClientesIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-clientes/index'
-import { Route as dashboardadminGerenciarCuponsIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-cupons/index'
-import { Route as dashboardadminGerenciarEquipeIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-equipe/index'
-import { Route as dashboardadminGerenciarPlanosIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-planos/index'
-import { Route as dashboardadminGerenciarRedeIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-rede/index'
-import { Route as dashboardadminGerenciarRolesIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-roles/index'
-import { Route as dashboardadminGerenciarServicosIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-servicos/index'
-import { Route as dashboardadminGerenciarSolicitacoesIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-solicitacoes/index'
-import { Route as dashboardadminGerenciarUsuariosIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-usuarios/index'
-import { Route as dashboardadminIntegracoesIndexRouteImport } from './routes/(dashboard)/(admin)/integracoes/index'
-import { Route as dashboardSolicitacoesSolicitacaoIdIndexRouteImport } from './routes/(dashboard)/solicitacoes/$solicitacaoId/index'
-import { Route as dashboardSolicitacoesNovaIndexRouteImport } from './routes/(dashboard)/solicitacoes/nova/index'
+import { Route as dashboardGerenciarClientesClienteIdIndexRouteImport } from './routes/(dashboard)/gerenciar-clientes/$clienteId/index'
+import { Route as dashboardGerenciarClientesNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-clientes/novo/index'
+import { Route as dashboardGerenciarOrdensServicoOrdemServicoIdIndexRouteImport } from './routes/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/index'
+import { Route as dashboardGerenciarOrdensServicoNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-ordens-servico/novo/index'
+import { Route as dashboardGerenciarPecasPecaIdIndexRouteImport } from './routes/(dashboard)/gerenciar-pecas/$pecaId/index'
+import { Route as dashboardGerenciarPecasNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-pecas/novo/index'
+import { Route as dashboardGerenciarServicosServiceIdIndexRouteImport } from './routes/(dashboard)/gerenciar-servicos/$serviceId/index'
+import { Route as dashboardGerenciarServicosNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-servicos/novo/index'
+import { Route as dashboardGerenciarVeiculosVeiculoIdIndexRouteImport } from './routes/(dashboard)/gerenciar-veiculos/$veiculoId/index'
+import { Route as dashboardGerenciarVeiculosNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-veiculos/novo/index'
+import { Route as dashboardIntegracoesIntegrationIdIndexRouteImport } from './routes/(dashboard)/integracoes/$integrationId/index'
 import { Route as publicConviteTokenIndexRouteImport } from './routes/(public)/convite/$token/index'
-import { Route as publicPreenchimentoTokenIndexRouteImport } from './routes/(public)/preenchimento/$token/index'
-import { Route as ApiWebhooksPaymentsIndexRouteImport } from './routes/api/webhooks/payments/index'
-import { Route as dashboardadminGerenciarAcoesAcaoIdIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-acoes/$acaoId/index'
-import { Route as dashboardadminGerenciarServicosServiceIdIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-servicos/$serviceId/index'
-import { Route as dashboardadminGerenciarServicosNovoIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-servicos/novo/index'
-import { Route as dashboardadminGerenciarUsuariosUserIdIndexRouteImport } from './routes/(dashboard)/(admin)/gerenciar-usuarios/$userId/index'
-import { Route as dashboardadminIntegracoesIntegrationIdIndexRouteImport } from './routes/(dashboard)/(admin)/integracoes/$integrationId/index'
+import { Route as dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRouteImport } from './routes/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -73,21 +61,11 @@ const dashboardRouteRoute = dashboardRouteRouteImport.update({
   id: '/(dashboard)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const dashboardadminRouteRoute = dashboardadminRouteRouteImport.update({
-  id: '/(admin)',
-  getParentRoute: () => dashboardRouteRoute,
-} as any)
 const SetupIndexRoute = SetupIndexRouteImport.update({
   id: '/setup/',
   path: '/setup/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const authCadastroCompletoIndexRoute =
-  authCadastroCompletoIndexRouteImport.update({
-    id: '/cadastro-completo/',
-    path: '/cadastro-completo/',
-    getParentRoute: () => authRouteRoute,
-  } as any)
 const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
   id: '/forgot-password/',
   path: '/forgot-password/',
@@ -96,11 +74,6 @@ const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
 const authLoginIndexRoute = authLoginIndexRouteImport.update({
   id: '/login/',
   path: '/login/',
-  getParentRoute: () => authRouteRoute,
-} as any)
-const authRegisterIndexRoute = authRegisterIndexRouteImport.update({
-  id: '/register/',
-  path: '/register/',
   getParentRoute: () => authRouteRoute,
 } as any)
 const authResetPasswordIndexRoute = authResetPasswordIndexRouteImport.update({
@@ -113,11 +86,12 @@ const authVerifyEmailIndexRoute = authVerifyEmailIndexRouteImport.update({
   path: '/verify-email/',
   getParentRoute: () => authRouteRoute,
 } as any)
-const dashboardAulasIndexRoute = dashboardAulasIndexRouteImport.update({
-  id: '/aulas/',
-  path: '/aulas/',
-  getParentRoute: () => dashboardRouteRoute,
-} as any)
+const dashboardChangelogAdminIndexRoute =
+  dashboardChangelogAdminIndexRouteImport.update({
+    id: '/changelog-admin/',
+    path: '/changelog-admin/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
 const dashboardConfiguracoesIndexRoute =
   dashboardConfiguracoesIndexRouteImport.update({
     id: '/configuracoes/',
@@ -129,25 +103,76 @@ const dashboardDashboardIndexRoute = dashboardDashboardIndexRouteImport.update({
   path: '/dashboard/',
   getParentRoute: () => dashboardRouteRoute,
 } as any)
-const dashboardMinhaRedeIndexRoute = dashboardMinhaRedeIndexRouteImport.update({
-  id: '/minha-rede/',
-  path: '/minha-rede/',
-  getParentRoute: () => dashboardRouteRoute,
-} as any)
-const dashboardSaldoIndexRoute = dashboardSaldoIndexRouteImport.update({
-  id: '/saldo/',
-  path: '/saldo/',
-  getParentRoute: () => dashboardRouteRoute,
-} as any)
-const dashboardServicosIndexRoute = dashboardServicosIndexRouteImport.update({
-  id: '/servicos/',
-  path: '/servicos/',
-  getParentRoute: () => dashboardRouteRoute,
-} as any)
-const dashboardSolicitacoesIndexRoute =
-  dashboardSolicitacoesIndexRouteImport.update({
-    id: '/solicitacoes/',
-    path: '/solicitacoes/',
+const dashboardFeedbackAdminIndexRoute =
+  dashboardFeedbackAdminIndexRouteImport.update({
+    id: '/feedback-admin/',
+    path: '/feedback-admin/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarAutomacoesIndexRoute =
+  dashboardGerenciarAutomacoesIndexRouteImport.update({
+    id: '/gerenciar-automacoes/',
+    path: '/gerenciar-automacoes/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarClientesIndexRoute =
+  dashboardGerenciarClientesIndexRouteImport.update({
+    id: '/gerenciar-clientes/',
+    path: '/gerenciar-clientes/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarCrmIndexRoute =
+  dashboardGerenciarCrmIndexRouteImport.update({
+    id: '/gerenciar-crm/',
+    path: '/gerenciar-crm/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarEquipeIndexRoute =
+  dashboardGerenciarEquipeIndexRouteImport.update({
+    id: '/gerenciar-equipe/',
+    path: '/gerenciar-equipe/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarOrdensServicoIndexRoute =
+  dashboardGerenciarOrdensServicoIndexRouteImport.update({
+    id: '/gerenciar-ordens-servico/',
+    path: '/gerenciar-ordens-servico/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarPecasIndexRoute =
+  dashboardGerenciarPecasIndexRouteImport.update({
+    id: '/gerenciar-pecas/',
+    path: '/gerenciar-pecas/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarRolesIndexRoute =
+  dashboardGerenciarRolesIndexRouteImport.update({
+    id: '/gerenciar-roles/',
+    path: '/gerenciar-roles/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarServicosIndexRoute =
+  dashboardGerenciarServicosIndexRouteImport.update({
+    id: '/gerenciar-servicos/',
+    path: '/gerenciar-servicos/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarVeiculosIndexRoute =
+  dashboardGerenciarVeiculosIndexRouteImport.update({
+    id: '/gerenciar-veiculos/',
+    path: '/gerenciar-veiculos/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardIntegracoesIndexRoute =
+  dashboardIntegracoesIndexRouteImport.update({
+    id: '/integracoes/',
+    path: '/integracoes/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardPainelMecanicosIndexRoute =
+  dashboardPainelMecanicosIndexRouteImport.update({
+    id: '/painel-mecanicos/',
+    path: '/painel-mecanicos/',
     getParentRoute: () => dashboardRouteRoute,
   } as any)
 const publicChangelogIndexRoute = publicChangelogIndexRouteImport.update({
@@ -155,140 +180,75 @@ const publicChangelogIndexRoute = publicChangelogIndexRouteImport.update({
   path: '/changelog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const publicConsultaPublicaIndexRoute =
-  publicConsultaPublicaIndexRouteImport.update({
-    id: '/(public)/consulta-publica/',
-    path: '/consulta-publica/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const publicFeedbackIndexRoute = publicFeedbackIndexRouteImport.update({
-  id: '/(public)/feedback/',
-  path: '/feedback/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const publicPoliticaDePrivacidadeIndexRoute =
-  publicPoliticaDePrivacidadeIndexRouteImport.update({
-    id: '/(public)/politica-de-privacidade/',
-    path: '/politica-de-privacidade/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const publicTermosECondicoesIndexRoute =
-  publicTermosECondicoesIndexRouteImport.update({
-    id: '/(public)/termos-e-condicoes/',
-    path: '/termos-e-condicoes/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const dashboardadminChangelogAdminIndexRoute =
-  dashboardadminChangelogAdminIndexRouteImport.update({
-    id: '/changelog-admin/',
-    path: '/changelog-admin/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminControleFinanceiroIndexRoute =
-  dashboardadminControleFinanceiroIndexRouteImport.update({
-    id: '/controle-financeiro/',
-    path: '/controle-financeiro/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminFeedbackAdminIndexRoute =
-  dashboardadminFeedbackAdminIndexRouteImport.update({
-    id: '/feedback-admin/',
-    path: '/feedback-admin/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarAcoesIndexRoute =
-  dashboardadminGerenciarAcoesIndexRouteImport.update({
-    id: '/gerenciar-acoes/',
-    path: '/gerenciar-acoes/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarAssociacoesIndexRoute =
-  dashboardadminGerenciarAssociacoesIndexRouteImport.update({
-    id: '/gerenciar-associacoes/',
-    path: '/gerenciar-associacoes/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarAulasIndexRoute =
-  dashboardadminGerenciarAulasIndexRouteImport.update({
-    id: '/gerenciar-aulas/',
-    path: '/gerenciar-aulas/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarClientesIndexRoute =
-  dashboardadminGerenciarClientesIndexRouteImport.update({
-    id: '/gerenciar-clientes/',
-    path: '/gerenciar-clientes/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarCuponsIndexRoute =
-  dashboardadminGerenciarCuponsIndexRouteImport.update({
-    id: '/gerenciar-cupons/',
-    path: '/gerenciar-cupons/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarEquipeIndexRoute =
-  dashboardadminGerenciarEquipeIndexRouteImport.update({
-    id: '/gerenciar-equipe/',
-    path: '/gerenciar-equipe/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarPlanosIndexRoute =
-  dashboardadminGerenciarPlanosIndexRouteImport.update({
-    id: '/gerenciar-planos/',
-    path: '/gerenciar-planos/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarRedeIndexRoute =
-  dashboardadminGerenciarRedeIndexRouteImport.update({
-    id: '/gerenciar-rede/',
-    path: '/gerenciar-rede/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarRolesIndexRoute =
-  dashboardadminGerenciarRolesIndexRouteImport.update({
-    id: '/gerenciar-roles/',
-    path: '/gerenciar-roles/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarServicosIndexRoute =
-  dashboardadminGerenciarServicosIndexRouteImport.update({
-    id: '/gerenciar-servicos/',
-    path: '/gerenciar-servicos/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarSolicitacoesIndexRoute =
-  dashboardadminGerenciarSolicitacoesIndexRouteImport.update({
-    id: '/gerenciar-solicitacoes/',
-    path: '/gerenciar-solicitacoes/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarUsuariosIndexRoute =
-  dashboardadminGerenciarUsuariosIndexRouteImport.update({
-    id: '/gerenciar-usuarios/',
-    path: '/gerenciar-usuarios/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminIntegracoesIndexRoute =
-  dashboardadminIntegracoesIndexRouteImport.update({
-    id: '/integracoes/',
-    path: '/integracoes/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardSolicitacoesSolicitacaoIdIndexRoute =
-  dashboardSolicitacoesSolicitacaoIdIndexRouteImport.update({
-    id: '/solicitacoes/$solicitacaoId/',
-    path: '/solicitacoes/$solicitacaoId/',
+const dashboardGerenciarClientesClienteIdIndexRoute =
+  dashboardGerenciarClientesClienteIdIndexRouteImport.update({
+    id: '/gerenciar-clientes/$clienteId/',
+    path: '/gerenciar-clientes/$clienteId/',
     getParentRoute: () => dashboardRouteRoute,
   } as any)
-const dashboardSolicitacoesNovaIndexRoute =
-  dashboardSolicitacoesNovaIndexRouteImport.update({
-    id: '/solicitacoes/nova/',
-    path: '/solicitacoes/nova/',
+const dashboardGerenciarClientesNovoIndexRoute =
+  dashboardGerenciarClientesNovoIndexRouteImport.update({
+    id: '/gerenciar-clientes/novo/',
+    path: '/gerenciar-clientes/novo/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute =
+  dashboardGerenciarOrdensServicoOrdemServicoIdIndexRouteImport.update({
+    id: '/gerenciar-ordens-servico/$ordemServicoId/',
+    path: '/gerenciar-ordens-servico/$ordemServicoId/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarOrdensServicoNovoIndexRoute =
+  dashboardGerenciarOrdensServicoNovoIndexRouteImport.update({
+    id: '/gerenciar-ordens-servico/novo/',
+    path: '/gerenciar-ordens-servico/novo/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarPecasPecaIdIndexRoute =
+  dashboardGerenciarPecasPecaIdIndexRouteImport.update({
+    id: '/gerenciar-pecas/$pecaId/',
+    path: '/gerenciar-pecas/$pecaId/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarPecasNovoIndexRoute =
+  dashboardGerenciarPecasNovoIndexRouteImport.update({
+    id: '/gerenciar-pecas/novo/',
+    path: '/gerenciar-pecas/novo/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarServicosServiceIdIndexRoute =
+  dashboardGerenciarServicosServiceIdIndexRouteImport.update({
+    id: '/gerenciar-servicos/$serviceId/',
+    path: '/gerenciar-servicos/$serviceId/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarServicosNovoIndexRoute =
+  dashboardGerenciarServicosNovoIndexRouteImport.update({
+    id: '/gerenciar-servicos/novo/',
+    path: '/gerenciar-servicos/novo/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarVeiculosVeiculoIdIndexRoute =
+  dashboardGerenciarVeiculosVeiculoIdIndexRouteImport.update({
+    id: '/gerenciar-veiculos/$veiculoId/',
+    path: '/gerenciar-veiculos/$veiculoId/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardGerenciarVeiculosNovoIndexRoute =
+  dashboardGerenciarVeiculosNovoIndexRouteImport.update({
+    id: '/gerenciar-veiculos/novo/',
+    path: '/gerenciar-veiculos/novo/',
+    getParentRoute: () => dashboardRouteRoute,
+  } as any)
+const dashboardIntegracoesIntegrationIdIndexRoute =
+  dashboardIntegracoesIntegrationIdIndexRouteImport.update({
+    id: '/integracoes/$integrationId/',
+    path: '/integracoes/$integrationId/',
     getParentRoute: () => dashboardRouteRoute,
   } as any)
 const publicConviteTokenIndexRoute = publicConviteTokenIndexRouteImport.update({
@@ -296,199 +256,129 @@ const publicConviteTokenIndexRoute = publicConviteTokenIndexRouteImport.update({
   path: '/convite/$token/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const publicPreenchimentoTokenIndexRoute =
-  publicPreenchimentoTokenIndexRouteImport.update({
-    id: '/(public)/preenchimento/$token/',
-    path: '/preenchimento/$token/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiWebhooksPaymentsIndexRoute =
-  ApiWebhooksPaymentsIndexRouteImport.update({
-    id: '/api/webhooks/payments/',
-    path: '/api/webhooks/payments/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const dashboardadminGerenciarAcoesAcaoIdIndexRoute =
-  dashboardadminGerenciarAcoesAcaoIdIndexRouteImport.update({
-    id: '/gerenciar-acoes/$acaoId/',
-    path: '/gerenciar-acoes/$acaoId/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarServicosServiceIdIndexRoute =
-  dashboardadminGerenciarServicosServiceIdIndexRouteImport.update({
-    id: '/gerenciar-servicos/$serviceId/',
-    path: '/gerenciar-servicos/$serviceId/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarServicosNovoIndexRoute =
-  dashboardadminGerenciarServicosNovoIndexRouteImport.update({
-    id: '/gerenciar-servicos/novo/',
-    path: '/gerenciar-servicos/novo/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminGerenciarUsuariosUserIdIndexRoute =
-  dashboardadminGerenciarUsuariosUserIdIndexRouteImport.update({
-    id: '/gerenciar-usuarios/$userId/',
-    path: '/gerenciar-usuarios/$userId/',
-    getParentRoute: () => dashboardadminRouteRoute,
-  } as any)
-const dashboardadminIntegracoesIntegrationIdIndexRoute =
-  dashboardadminIntegracoesIntegrationIdIndexRouteImport.update({
-    id: '/integracoes/$integrationId/',
-    path: '/integracoes/$integrationId/',
-    getParentRoute: () => dashboardadminRouteRoute,
+const dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute =
+  dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRouteImport.update({
+    id: '/gerenciar-ordens-servico/$ordemServicoId/imprimir/',
+    path: '/gerenciar-ordens-servico/$ordemServicoId/imprimir/',
+    getParentRoute: () => dashboardRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/setup/': typeof SetupIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/cadastro-completo/': typeof authCadastroCompletoIndexRoute
   '/forgot-password/': typeof authForgotPasswordIndexRoute
   '/login/': typeof authLoginIndexRoute
-  '/register/': typeof authRegisterIndexRoute
   '/reset-password/': typeof authResetPasswordIndexRoute
   '/verify-email/': typeof authVerifyEmailIndexRoute
-  '/aulas/': typeof dashboardAulasIndexRoute
+  '/changelog-admin/': typeof dashboardChangelogAdminIndexRoute
   '/configuracoes/': typeof dashboardConfiguracoesIndexRoute
   '/dashboard/': typeof dashboardDashboardIndexRoute
-  '/minha-rede/': typeof dashboardMinhaRedeIndexRoute
-  '/saldo/': typeof dashboardSaldoIndexRoute
-  '/servicos/': typeof dashboardServicosIndexRoute
-  '/solicitacoes/': typeof dashboardSolicitacoesIndexRoute
+  '/feedback-admin/': typeof dashboardFeedbackAdminIndexRoute
+  '/gerenciar-automacoes/': typeof dashboardGerenciarAutomacoesIndexRoute
+  '/gerenciar-clientes/': typeof dashboardGerenciarClientesIndexRoute
+  '/gerenciar-crm/': typeof dashboardGerenciarCrmIndexRoute
+  '/gerenciar-equipe/': typeof dashboardGerenciarEquipeIndexRoute
+  '/gerenciar-ordens-servico/': typeof dashboardGerenciarOrdensServicoIndexRoute
+  '/gerenciar-pecas/': typeof dashboardGerenciarPecasIndexRoute
+  '/gerenciar-roles/': typeof dashboardGerenciarRolesIndexRoute
+  '/gerenciar-servicos/': typeof dashboardGerenciarServicosIndexRoute
+  '/gerenciar-veiculos/': typeof dashboardGerenciarVeiculosIndexRoute
+  '/integracoes/': typeof dashboardIntegracoesIndexRoute
+  '/painel-mecanicos/': typeof dashboardPainelMecanicosIndexRoute
   '/changelog/': typeof publicChangelogIndexRoute
-  '/consulta-publica/': typeof publicConsultaPublicaIndexRoute
-  '/feedback/': typeof publicFeedbackIndexRoute
-  '/politica-de-privacidade/': typeof publicPoliticaDePrivacidadeIndexRoute
-  '/termos-e-condicoes/': typeof publicTermosECondicoesIndexRoute
-  '/changelog-admin/': typeof dashboardadminChangelogAdminIndexRoute
-  '/controle-financeiro/': typeof dashboardadminControleFinanceiroIndexRoute
-  '/feedback-admin/': typeof dashboardadminFeedbackAdminIndexRoute
-  '/gerenciar-acoes/': typeof dashboardadminGerenciarAcoesIndexRoute
-  '/gerenciar-associacoes/': typeof dashboardadminGerenciarAssociacoesIndexRoute
-  '/gerenciar-aulas/': typeof dashboardadminGerenciarAulasIndexRoute
-  '/gerenciar-clientes/': typeof dashboardadminGerenciarClientesIndexRoute
-  '/gerenciar-cupons/': typeof dashboardadminGerenciarCuponsIndexRoute
-  '/gerenciar-equipe/': typeof dashboardadminGerenciarEquipeIndexRoute
-  '/gerenciar-planos/': typeof dashboardadminGerenciarPlanosIndexRoute
-  '/gerenciar-rede/': typeof dashboardadminGerenciarRedeIndexRoute
-  '/gerenciar-roles/': typeof dashboardadminGerenciarRolesIndexRoute
-  '/gerenciar-servicos/': typeof dashboardadminGerenciarServicosIndexRoute
-  '/gerenciar-solicitacoes/': typeof dashboardadminGerenciarSolicitacoesIndexRoute
-  '/gerenciar-usuarios/': typeof dashboardadminGerenciarUsuariosIndexRoute
-  '/integracoes/': typeof dashboardadminIntegracoesIndexRoute
-  '/solicitacoes/$solicitacaoId/': typeof dashboardSolicitacoesSolicitacaoIdIndexRoute
-  '/solicitacoes/nova/': typeof dashboardSolicitacoesNovaIndexRoute
+  '/gerenciar-clientes/$clienteId/': typeof dashboardGerenciarClientesClienteIdIndexRoute
+  '/gerenciar-clientes/novo/': typeof dashboardGerenciarClientesNovoIndexRoute
+  '/gerenciar-ordens-servico/$ordemServicoId/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
+  '/gerenciar-ordens-servico/novo/': typeof dashboardGerenciarOrdensServicoNovoIndexRoute
+  '/gerenciar-pecas/$pecaId/': typeof dashboardGerenciarPecasPecaIdIndexRoute
+  '/gerenciar-pecas/novo/': typeof dashboardGerenciarPecasNovoIndexRoute
+  '/gerenciar-servicos/$serviceId/': typeof dashboardGerenciarServicosServiceIdIndexRoute
+  '/gerenciar-servicos/novo/': typeof dashboardGerenciarServicosNovoIndexRoute
+  '/gerenciar-veiculos/$veiculoId/': typeof dashboardGerenciarVeiculosVeiculoIdIndexRoute
+  '/gerenciar-veiculos/novo/': typeof dashboardGerenciarVeiculosNovoIndexRoute
+  '/integracoes/$integrationId/': typeof dashboardIntegracoesIntegrationIdIndexRoute
   '/convite/$token/': typeof publicConviteTokenIndexRoute
-  '/preenchimento/$token/': typeof publicPreenchimentoTokenIndexRoute
-  '/api/webhooks/payments/': typeof ApiWebhooksPaymentsIndexRoute
-  '/gerenciar-acoes/$acaoId/': typeof dashboardadminGerenciarAcoesAcaoIdIndexRoute
-  '/gerenciar-servicos/$serviceId/': typeof dashboardadminGerenciarServicosServiceIdIndexRoute
-  '/gerenciar-servicos/novo/': typeof dashboardadminGerenciarServicosNovoIndexRoute
-  '/gerenciar-usuarios/$userId/': typeof dashboardadminGerenciarUsuariosUserIdIndexRoute
-  '/integracoes/$integrationId/': typeof dashboardadminIntegracoesIntegrationIdIndexRoute
+  '/gerenciar-ordens-servico/$ordemServicoId/imprimir/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/setup': typeof SetupIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/cadastro-completo': typeof authCadastroCompletoIndexRoute
   '/forgot-password': typeof authForgotPasswordIndexRoute
   '/login': typeof authLoginIndexRoute
-  '/register': typeof authRegisterIndexRoute
   '/reset-password': typeof authResetPasswordIndexRoute
   '/verify-email': typeof authVerifyEmailIndexRoute
-  '/aulas': typeof dashboardAulasIndexRoute
+  '/changelog-admin': typeof dashboardChangelogAdminIndexRoute
   '/configuracoes': typeof dashboardConfiguracoesIndexRoute
   '/dashboard': typeof dashboardDashboardIndexRoute
-  '/minha-rede': typeof dashboardMinhaRedeIndexRoute
-  '/saldo': typeof dashboardSaldoIndexRoute
-  '/servicos': typeof dashboardServicosIndexRoute
-  '/solicitacoes': typeof dashboardSolicitacoesIndexRoute
+  '/feedback-admin': typeof dashboardFeedbackAdminIndexRoute
+  '/gerenciar-automacoes': typeof dashboardGerenciarAutomacoesIndexRoute
+  '/gerenciar-clientes': typeof dashboardGerenciarClientesIndexRoute
+  '/gerenciar-crm': typeof dashboardGerenciarCrmIndexRoute
+  '/gerenciar-equipe': typeof dashboardGerenciarEquipeIndexRoute
+  '/gerenciar-ordens-servico': typeof dashboardGerenciarOrdensServicoIndexRoute
+  '/gerenciar-pecas': typeof dashboardGerenciarPecasIndexRoute
+  '/gerenciar-roles': typeof dashboardGerenciarRolesIndexRoute
+  '/gerenciar-servicos': typeof dashboardGerenciarServicosIndexRoute
+  '/gerenciar-veiculos': typeof dashboardGerenciarVeiculosIndexRoute
+  '/integracoes': typeof dashboardIntegracoesIndexRoute
+  '/painel-mecanicos': typeof dashboardPainelMecanicosIndexRoute
   '/changelog': typeof publicChangelogIndexRoute
-  '/consulta-publica': typeof publicConsultaPublicaIndexRoute
-  '/feedback': typeof publicFeedbackIndexRoute
-  '/politica-de-privacidade': typeof publicPoliticaDePrivacidadeIndexRoute
-  '/termos-e-condicoes': typeof publicTermosECondicoesIndexRoute
-  '/changelog-admin': typeof dashboardadminChangelogAdminIndexRoute
-  '/controle-financeiro': typeof dashboardadminControleFinanceiroIndexRoute
-  '/feedback-admin': typeof dashboardadminFeedbackAdminIndexRoute
-  '/gerenciar-acoes': typeof dashboardadminGerenciarAcoesIndexRoute
-  '/gerenciar-associacoes': typeof dashboardadminGerenciarAssociacoesIndexRoute
-  '/gerenciar-aulas': typeof dashboardadminGerenciarAulasIndexRoute
-  '/gerenciar-clientes': typeof dashboardadminGerenciarClientesIndexRoute
-  '/gerenciar-cupons': typeof dashboardadminGerenciarCuponsIndexRoute
-  '/gerenciar-equipe': typeof dashboardadminGerenciarEquipeIndexRoute
-  '/gerenciar-planos': typeof dashboardadminGerenciarPlanosIndexRoute
-  '/gerenciar-rede': typeof dashboardadminGerenciarRedeIndexRoute
-  '/gerenciar-roles': typeof dashboardadminGerenciarRolesIndexRoute
-  '/gerenciar-servicos': typeof dashboardadminGerenciarServicosIndexRoute
-  '/gerenciar-solicitacoes': typeof dashboardadminGerenciarSolicitacoesIndexRoute
-  '/gerenciar-usuarios': typeof dashboardadminGerenciarUsuariosIndexRoute
-  '/integracoes': typeof dashboardadminIntegracoesIndexRoute
-  '/solicitacoes/$solicitacaoId': typeof dashboardSolicitacoesSolicitacaoIdIndexRoute
-  '/solicitacoes/nova': typeof dashboardSolicitacoesNovaIndexRoute
+  '/gerenciar-clientes/$clienteId': typeof dashboardGerenciarClientesClienteIdIndexRoute
+  '/gerenciar-clientes/novo': typeof dashboardGerenciarClientesNovoIndexRoute
+  '/gerenciar-ordens-servico/$ordemServicoId': typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
+  '/gerenciar-ordens-servico/novo': typeof dashboardGerenciarOrdensServicoNovoIndexRoute
+  '/gerenciar-pecas/$pecaId': typeof dashboardGerenciarPecasPecaIdIndexRoute
+  '/gerenciar-pecas/novo': typeof dashboardGerenciarPecasNovoIndexRoute
+  '/gerenciar-servicos/$serviceId': typeof dashboardGerenciarServicosServiceIdIndexRoute
+  '/gerenciar-servicos/novo': typeof dashboardGerenciarServicosNovoIndexRoute
+  '/gerenciar-veiculos/$veiculoId': typeof dashboardGerenciarVeiculosVeiculoIdIndexRoute
+  '/gerenciar-veiculos/novo': typeof dashboardGerenciarVeiculosNovoIndexRoute
+  '/integracoes/$integrationId': typeof dashboardIntegracoesIntegrationIdIndexRoute
   '/convite/$token': typeof publicConviteTokenIndexRoute
-  '/preenchimento/$token': typeof publicPreenchimentoTokenIndexRoute
-  '/api/webhooks/payments': typeof ApiWebhooksPaymentsIndexRoute
-  '/gerenciar-acoes/$acaoId': typeof dashboardadminGerenciarAcoesAcaoIdIndexRoute
-  '/gerenciar-servicos/$serviceId': typeof dashboardadminGerenciarServicosServiceIdIndexRoute
-  '/gerenciar-servicos/novo': typeof dashboardadminGerenciarServicosNovoIndexRoute
-  '/gerenciar-usuarios/$userId': typeof dashboardadminGerenciarUsuariosUserIdIndexRoute
-  '/integracoes/$integrationId': typeof dashboardadminIntegracoesIntegrationIdIndexRoute
+  '/gerenciar-ordens-servico/$ordemServicoId/imprimir': typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(auth)': typeof authRouteRouteWithChildren
   '/(dashboard)': typeof dashboardRouteRouteWithChildren
-  '/(dashboard)/(admin)': typeof dashboardadminRouteRouteWithChildren
   '/setup/': typeof SetupIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/(auth)/cadastro-completo/': typeof authCadastroCompletoIndexRoute
   '/(auth)/forgot-password/': typeof authForgotPasswordIndexRoute
   '/(auth)/login/': typeof authLoginIndexRoute
-  '/(auth)/register/': typeof authRegisterIndexRoute
   '/(auth)/reset-password/': typeof authResetPasswordIndexRoute
   '/(auth)/verify-email/': typeof authVerifyEmailIndexRoute
-  '/(dashboard)/aulas/': typeof dashboardAulasIndexRoute
+  '/(dashboard)/changelog-admin/': typeof dashboardChangelogAdminIndexRoute
   '/(dashboard)/configuracoes/': typeof dashboardConfiguracoesIndexRoute
   '/(dashboard)/dashboard/': typeof dashboardDashboardIndexRoute
-  '/(dashboard)/minha-rede/': typeof dashboardMinhaRedeIndexRoute
-  '/(dashboard)/saldo/': typeof dashboardSaldoIndexRoute
-  '/(dashboard)/servicos/': typeof dashboardServicosIndexRoute
-  '/(dashboard)/solicitacoes/': typeof dashboardSolicitacoesIndexRoute
+  '/(dashboard)/feedback-admin/': typeof dashboardFeedbackAdminIndexRoute
+  '/(dashboard)/gerenciar-automacoes/': typeof dashboardGerenciarAutomacoesIndexRoute
+  '/(dashboard)/gerenciar-clientes/': typeof dashboardGerenciarClientesIndexRoute
+  '/(dashboard)/gerenciar-crm/': typeof dashboardGerenciarCrmIndexRoute
+  '/(dashboard)/gerenciar-equipe/': typeof dashboardGerenciarEquipeIndexRoute
+  '/(dashboard)/gerenciar-ordens-servico/': typeof dashboardGerenciarOrdensServicoIndexRoute
+  '/(dashboard)/gerenciar-pecas/': typeof dashboardGerenciarPecasIndexRoute
+  '/(dashboard)/gerenciar-roles/': typeof dashboardGerenciarRolesIndexRoute
+  '/(dashboard)/gerenciar-servicos/': typeof dashboardGerenciarServicosIndexRoute
+  '/(dashboard)/gerenciar-veiculos/': typeof dashboardGerenciarVeiculosIndexRoute
+  '/(dashboard)/integracoes/': typeof dashboardIntegracoesIndexRoute
+  '/(dashboard)/painel-mecanicos/': typeof dashboardPainelMecanicosIndexRoute
   '/(public)/changelog/': typeof publicChangelogIndexRoute
-  '/(public)/consulta-publica/': typeof publicConsultaPublicaIndexRoute
-  '/(public)/feedback/': typeof publicFeedbackIndexRoute
-  '/(public)/politica-de-privacidade/': typeof publicPoliticaDePrivacidadeIndexRoute
-  '/(public)/termos-e-condicoes/': typeof publicTermosECondicoesIndexRoute
-  '/(dashboard)/(admin)/changelog-admin/': typeof dashboardadminChangelogAdminIndexRoute
-  '/(dashboard)/(admin)/controle-financeiro/': typeof dashboardadminControleFinanceiroIndexRoute
-  '/(dashboard)/(admin)/feedback-admin/': typeof dashboardadminFeedbackAdminIndexRoute
-  '/(dashboard)/(admin)/gerenciar-acoes/': typeof dashboardadminGerenciarAcoesIndexRoute
-  '/(dashboard)/(admin)/gerenciar-associacoes/': typeof dashboardadminGerenciarAssociacoesIndexRoute
-  '/(dashboard)/(admin)/gerenciar-aulas/': typeof dashboardadminGerenciarAulasIndexRoute
-  '/(dashboard)/(admin)/gerenciar-clientes/': typeof dashboardadminGerenciarClientesIndexRoute
-  '/(dashboard)/(admin)/gerenciar-cupons/': typeof dashboardadminGerenciarCuponsIndexRoute
-  '/(dashboard)/(admin)/gerenciar-equipe/': typeof dashboardadminGerenciarEquipeIndexRoute
-  '/(dashboard)/(admin)/gerenciar-planos/': typeof dashboardadminGerenciarPlanosIndexRoute
-  '/(dashboard)/(admin)/gerenciar-rede/': typeof dashboardadminGerenciarRedeIndexRoute
-  '/(dashboard)/(admin)/gerenciar-roles/': typeof dashboardadminGerenciarRolesIndexRoute
-  '/(dashboard)/(admin)/gerenciar-servicos/': typeof dashboardadminGerenciarServicosIndexRoute
-  '/(dashboard)/(admin)/gerenciar-solicitacoes/': typeof dashboardadminGerenciarSolicitacoesIndexRoute
-  '/(dashboard)/(admin)/gerenciar-usuarios/': typeof dashboardadminGerenciarUsuariosIndexRoute
-  '/(dashboard)/(admin)/integracoes/': typeof dashboardadminIntegracoesIndexRoute
-  '/(dashboard)/solicitacoes/$solicitacaoId/': typeof dashboardSolicitacoesSolicitacaoIdIndexRoute
-  '/(dashboard)/solicitacoes/nova/': typeof dashboardSolicitacoesNovaIndexRoute
+  '/(dashboard)/gerenciar-clientes/$clienteId/': typeof dashboardGerenciarClientesClienteIdIndexRoute
+  '/(dashboard)/gerenciar-clientes/novo/': typeof dashboardGerenciarClientesNovoIndexRoute
+  '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
+  '/(dashboard)/gerenciar-ordens-servico/novo/': typeof dashboardGerenciarOrdensServicoNovoIndexRoute
+  '/(dashboard)/gerenciar-pecas/$pecaId/': typeof dashboardGerenciarPecasPecaIdIndexRoute
+  '/(dashboard)/gerenciar-pecas/novo/': typeof dashboardGerenciarPecasNovoIndexRoute
+  '/(dashboard)/gerenciar-servicos/$serviceId/': typeof dashboardGerenciarServicosServiceIdIndexRoute
+  '/(dashboard)/gerenciar-servicos/novo/': typeof dashboardGerenciarServicosNovoIndexRoute
+  '/(dashboard)/gerenciar-veiculos/$veiculoId/': typeof dashboardGerenciarVeiculosVeiculoIdIndexRoute
+  '/(dashboard)/gerenciar-veiculos/novo/': typeof dashboardGerenciarVeiculosNovoIndexRoute
+  '/(dashboard)/integracoes/$integrationId/': typeof dashboardIntegracoesIntegrationIdIndexRoute
   '/(public)/convite/$token/': typeof publicConviteTokenIndexRoute
-  '/(public)/preenchimento/$token/': typeof publicPreenchimentoTokenIndexRoute
-  '/api/webhooks/payments/': typeof ApiWebhooksPaymentsIndexRoute
-  '/(dashboard)/(admin)/gerenciar-acoes/$acaoId/': typeof dashboardadminGerenciarAcoesAcaoIdIndexRoute
-  '/(dashboard)/(admin)/gerenciar-servicos/$serviceId/': typeof dashboardadminGerenciarServicosServiceIdIndexRoute
-  '/(dashboard)/(admin)/gerenciar-servicos/novo/': typeof dashboardadminGerenciarServicosNovoIndexRoute
-  '/(dashboard)/(admin)/gerenciar-usuarios/$userId/': typeof dashboardadminGerenciarUsuariosUserIdIndexRoute
-  '/(dashboard)/(admin)/integracoes/$integrationId/': typeof dashboardadminIntegracoesIntegrationIdIndexRoute
+  '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -496,151 +386,117 @@ export interface FileRouteTypes {
     | '/'
     | '/setup/'
     | '/api/auth/$'
-    | '/cadastro-completo/'
     | '/forgot-password/'
     | '/login/'
-    | '/register/'
     | '/reset-password/'
     | '/verify-email/'
-    | '/aulas/'
+    | '/changelog-admin/'
     | '/configuracoes/'
     | '/dashboard/'
-    | '/minha-rede/'
-    | '/saldo/'
-    | '/servicos/'
-    | '/solicitacoes/'
-    | '/changelog/'
-    | '/consulta-publica/'
-    | '/feedback/'
-    | '/politica-de-privacidade/'
-    | '/termos-e-condicoes/'
-    | '/changelog-admin/'
-    | '/controle-financeiro/'
     | '/feedback-admin/'
-    | '/gerenciar-acoes/'
-    | '/gerenciar-associacoes/'
-    | '/gerenciar-aulas/'
+    | '/gerenciar-automacoes/'
     | '/gerenciar-clientes/'
-    | '/gerenciar-cupons/'
+    | '/gerenciar-crm/'
     | '/gerenciar-equipe/'
-    | '/gerenciar-planos/'
-    | '/gerenciar-rede/'
+    | '/gerenciar-ordens-servico/'
+    | '/gerenciar-pecas/'
     | '/gerenciar-roles/'
     | '/gerenciar-servicos/'
-    | '/gerenciar-solicitacoes/'
-    | '/gerenciar-usuarios/'
+    | '/gerenciar-veiculos/'
     | '/integracoes/'
-    | '/solicitacoes/$solicitacaoId/'
-    | '/solicitacoes/nova/'
-    | '/convite/$token/'
-    | '/preenchimento/$token/'
-    | '/api/webhooks/payments/'
-    | '/gerenciar-acoes/$acaoId/'
+    | '/painel-mecanicos/'
+    | '/changelog/'
+    | '/gerenciar-clientes/$clienteId/'
+    | '/gerenciar-clientes/novo/'
+    | '/gerenciar-ordens-servico/$ordemServicoId/'
+    | '/gerenciar-ordens-servico/novo/'
+    | '/gerenciar-pecas/$pecaId/'
+    | '/gerenciar-pecas/novo/'
     | '/gerenciar-servicos/$serviceId/'
     | '/gerenciar-servicos/novo/'
-    | '/gerenciar-usuarios/$userId/'
+    | '/gerenciar-veiculos/$veiculoId/'
+    | '/gerenciar-veiculos/novo/'
     | '/integracoes/$integrationId/'
+    | '/convite/$token/'
+    | '/gerenciar-ordens-servico/$ordemServicoId/imprimir/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/setup'
     | '/api/auth/$'
-    | '/cadastro-completo'
     | '/forgot-password'
     | '/login'
-    | '/register'
     | '/reset-password'
     | '/verify-email'
-    | '/aulas'
+    | '/changelog-admin'
     | '/configuracoes'
     | '/dashboard'
-    | '/minha-rede'
-    | '/saldo'
-    | '/servicos'
-    | '/solicitacoes'
-    | '/changelog'
-    | '/consulta-publica'
-    | '/feedback'
-    | '/politica-de-privacidade'
-    | '/termos-e-condicoes'
-    | '/changelog-admin'
-    | '/controle-financeiro'
     | '/feedback-admin'
-    | '/gerenciar-acoes'
-    | '/gerenciar-associacoes'
-    | '/gerenciar-aulas'
+    | '/gerenciar-automacoes'
     | '/gerenciar-clientes'
-    | '/gerenciar-cupons'
+    | '/gerenciar-crm'
     | '/gerenciar-equipe'
-    | '/gerenciar-planos'
-    | '/gerenciar-rede'
+    | '/gerenciar-ordens-servico'
+    | '/gerenciar-pecas'
     | '/gerenciar-roles'
     | '/gerenciar-servicos'
-    | '/gerenciar-solicitacoes'
-    | '/gerenciar-usuarios'
+    | '/gerenciar-veiculos'
     | '/integracoes'
-    | '/solicitacoes/$solicitacaoId'
-    | '/solicitacoes/nova'
-    | '/convite/$token'
-    | '/preenchimento/$token'
-    | '/api/webhooks/payments'
-    | '/gerenciar-acoes/$acaoId'
+    | '/painel-mecanicos'
+    | '/changelog'
+    | '/gerenciar-clientes/$clienteId'
+    | '/gerenciar-clientes/novo'
+    | '/gerenciar-ordens-servico/$ordemServicoId'
+    | '/gerenciar-ordens-servico/novo'
+    | '/gerenciar-pecas/$pecaId'
+    | '/gerenciar-pecas/novo'
     | '/gerenciar-servicos/$serviceId'
     | '/gerenciar-servicos/novo'
-    | '/gerenciar-usuarios/$userId'
+    | '/gerenciar-veiculos/$veiculoId'
+    | '/gerenciar-veiculos/novo'
     | '/integracoes/$integrationId'
+    | '/convite/$token'
+    | '/gerenciar-ordens-servico/$ordemServicoId/imprimir'
   id:
     | '__root__'
     | '/'
     | '/(auth)'
     | '/(dashboard)'
-    | '/(dashboard)/(admin)'
     | '/setup/'
     | '/api/auth/$'
-    | '/(auth)/cadastro-completo/'
     | '/(auth)/forgot-password/'
     | '/(auth)/login/'
-    | '/(auth)/register/'
     | '/(auth)/reset-password/'
     | '/(auth)/verify-email/'
-    | '/(dashboard)/aulas/'
+    | '/(dashboard)/changelog-admin/'
     | '/(dashboard)/configuracoes/'
     | '/(dashboard)/dashboard/'
-    | '/(dashboard)/minha-rede/'
-    | '/(dashboard)/saldo/'
-    | '/(dashboard)/servicos/'
-    | '/(dashboard)/solicitacoes/'
+    | '/(dashboard)/feedback-admin/'
+    | '/(dashboard)/gerenciar-automacoes/'
+    | '/(dashboard)/gerenciar-clientes/'
+    | '/(dashboard)/gerenciar-crm/'
+    | '/(dashboard)/gerenciar-equipe/'
+    | '/(dashboard)/gerenciar-ordens-servico/'
+    | '/(dashboard)/gerenciar-pecas/'
+    | '/(dashboard)/gerenciar-roles/'
+    | '/(dashboard)/gerenciar-servicos/'
+    | '/(dashboard)/gerenciar-veiculos/'
+    | '/(dashboard)/integracoes/'
+    | '/(dashboard)/painel-mecanicos/'
     | '/(public)/changelog/'
-    | '/(public)/consulta-publica/'
-    | '/(public)/feedback/'
-    | '/(public)/politica-de-privacidade/'
-    | '/(public)/termos-e-condicoes/'
-    | '/(dashboard)/(admin)/changelog-admin/'
-    | '/(dashboard)/(admin)/controle-financeiro/'
-    | '/(dashboard)/(admin)/feedback-admin/'
-    | '/(dashboard)/(admin)/gerenciar-acoes/'
-    | '/(dashboard)/(admin)/gerenciar-associacoes/'
-    | '/(dashboard)/(admin)/gerenciar-aulas/'
-    | '/(dashboard)/(admin)/gerenciar-clientes/'
-    | '/(dashboard)/(admin)/gerenciar-cupons/'
-    | '/(dashboard)/(admin)/gerenciar-equipe/'
-    | '/(dashboard)/(admin)/gerenciar-planos/'
-    | '/(dashboard)/(admin)/gerenciar-rede/'
-    | '/(dashboard)/(admin)/gerenciar-roles/'
-    | '/(dashboard)/(admin)/gerenciar-servicos/'
-    | '/(dashboard)/(admin)/gerenciar-solicitacoes/'
-    | '/(dashboard)/(admin)/gerenciar-usuarios/'
-    | '/(dashboard)/(admin)/integracoes/'
-    | '/(dashboard)/solicitacoes/$solicitacaoId/'
-    | '/(dashboard)/solicitacoes/nova/'
+    | '/(dashboard)/gerenciar-clientes/$clienteId/'
+    | '/(dashboard)/gerenciar-clientes/novo/'
+    | '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/'
+    | '/(dashboard)/gerenciar-ordens-servico/novo/'
+    | '/(dashboard)/gerenciar-pecas/$pecaId/'
+    | '/(dashboard)/gerenciar-pecas/novo/'
+    | '/(dashboard)/gerenciar-servicos/$serviceId/'
+    | '/(dashboard)/gerenciar-servicos/novo/'
+    | '/(dashboard)/gerenciar-veiculos/$veiculoId/'
+    | '/(dashboard)/gerenciar-veiculos/novo/'
+    | '/(dashboard)/integracoes/$integrationId/'
     | '/(public)/convite/$token/'
-    | '/(public)/preenchimento/$token/'
-    | '/api/webhooks/payments/'
-    | '/(dashboard)/(admin)/gerenciar-acoes/$acaoId/'
-    | '/(dashboard)/(admin)/gerenciar-servicos/$serviceId/'
-    | '/(dashboard)/(admin)/gerenciar-servicos/novo/'
-    | '/(dashboard)/(admin)/gerenciar-usuarios/$userId/'
-    | '/(dashboard)/(admin)/integracoes/$integrationId/'
+    | '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -650,13 +506,7 @@ export interface RootRouteChildren {
   SetupIndexRoute: typeof SetupIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   publicChangelogIndexRoute: typeof publicChangelogIndexRoute
-  publicConsultaPublicaIndexRoute: typeof publicConsultaPublicaIndexRoute
-  publicFeedbackIndexRoute: typeof publicFeedbackIndexRoute
-  publicPoliticaDePrivacidadeIndexRoute: typeof publicPoliticaDePrivacidadeIndexRoute
-  publicTermosECondicoesIndexRoute: typeof publicTermosECondicoesIndexRoute
   publicConviteTokenIndexRoute: typeof publicConviteTokenIndexRoute
-  publicPreenchimentoTokenIndexRoute: typeof publicPreenchimentoTokenIndexRoute
-  ApiWebhooksPaymentsIndexRoute: typeof ApiWebhooksPaymentsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -682,26 +532,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(dashboard)/(admin)': {
-      id: '/(dashboard)/(admin)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof dashboardadminRouteRouteImport
-      parentRoute: typeof dashboardRouteRoute
-    }
     '/setup/': {
       id: '/setup/'
       path: '/setup'
       fullPath: '/setup/'
       preLoaderRoute: typeof SetupIndexRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/cadastro-completo/': {
-      id: '/(auth)/cadastro-completo/'
-      path: '/cadastro-completo'
-      fullPath: '/cadastro-completo/'
-      preLoaderRoute: typeof authCadastroCompletoIndexRouteImport
-      parentRoute: typeof authRouteRoute
     }
     '/(auth)/forgot-password/': {
       id: '/(auth)/forgot-password/'
@@ -715,13 +551,6 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login/'
       preLoaderRoute: typeof authLoginIndexRouteImport
-      parentRoute: typeof authRouteRoute
-    }
-    '/(auth)/register/': {
-      id: '/(auth)/register/'
-      path: '/register'
-      fullPath: '/register/'
-      preLoaderRoute: typeof authRegisterIndexRouteImport
       parentRoute: typeof authRouteRoute
     }
     '/(auth)/reset-password/': {
@@ -738,11 +567,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authVerifyEmailIndexRouteImport
       parentRoute: typeof authRouteRoute
     }
-    '/(dashboard)/aulas/': {
-      id: '/(dashboard)/aulas/'
-      path: '/aulas'
-      fullPath: '/aulas/'
-      preLoaderRoute: typeof dashboardAulasIndexRouteImport
+    '/(dashboard)/changelog-admin/': {
+      id: '/(dashboard)/changelog-admin/'
+      path: '/changelog-admin'
+      fullPath: '/changelog-admin/'
+      preLoaderRoute: typeof dashboardChangelogAdminIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
     '/(dashboard)/configuracoes/': {
@@ -759,32 +588,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof dashboardDashboardIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
-    '/(dashboard)/minha-rede/': {
-      id: '/(dashboard)/minha-rede/'
-      path: '/minha-rede'
-      fullPath: '/minha-rede/'
-      preLoaderRoute: typeof dashboardMinhaRedeIndexRouteImport
+    '/(dashboard)/feedback-admin/': {
+      id: '/(dashboard)/feedback-admin/'
+      path: '/feedback-admin'
+      fullPath: '/feedback-admin/'
+      preLoaderRoute: typeof dashboardFeedbackAdminIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
-    '/(dashboard)/saldo/': {
-      id: '/(dashboard)/saldo/'
-      path: '/saldo'
-      fullPath: '/saldo/'
-      preLoaderRoute: typeof dashboardSaldoIndexRouteImport
+    '/(dashboard)/gerenciar-automacoes/': {
+      id: '/(dashboard)/gerenciar-automacoes/'
+      path: '/gerenciar-automacoes'
+      fullPath: '/gerenciar-automacoes/'
+      preLoaderRoute: typeof dashboardGerenciarAutomacoesIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
-    '/(dashboard)/servicos/': {
-      id: '/(dashboard)/servicos/'
-      path: '/servicos'
-      fullPath: '/servicos/'
-      preLoaderRoute: typeof dashboardServicosIndexRouteImport
+    '/(dashboard)/gerenciar-clientes/': {
+      id: '/(dashboard)/gerenciar-clientes/'
+      path: '/gerenciar-clientes'
+      fullPath: '/gerenciar-clientes/'
+      preLoaderRoute: typeof dashboardGerenciarClientesIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
-    '/(dashboard)/solicitacoes/': {
-      id: '/(dashboard)/solicitacoes/'
-      path: '/solicitacoes'
-      fullPath: '/solicitacoes/'
-      preLoaderRoute: typeof dashboardSolicitacoesIndexRouteImport
+    '/(dashboard)/gerenciar-crm/': {
+      id: '/(dashboard)/gerenciar-crm/'
+      path: '/gerenciar-crm'
+      fullPath: '/gerenciar-crm/'
+      preLoaderRoute: typeof dashboardGerenciarCrmIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-equipe/': {
+      id: '/(dashboard)/gerenciar-equipe/'
+      path: '/gerenciar-equipe'
+      fullPath: '/gerenciar-equipe/'
+      preLoaderRoute: typeof dashboardGerenciarEquipeIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-ordens-servico/': {
+      id: '/(dashboard)/gerenciar-ordens-servico/'
+      path: '/gerenciar-ordens-servico'
+      fullPath: '/gerenciar-ordens-servico/'
+      preLoaderRoute: typeof dashboardGerenciarOrdensServicoIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-pecas/': {
+      id: '/(dashboard)/gerenciar-pecas/'
+      path: '/gerenciar-pecas'
+      fullPath: '/gerenciar-pecas/'
+      preLoaderRoute: typeof dashboardGerenciarPecasIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-roles/': {
+      id: '/(dashboard)/gerenciar-roles/'
+      path: '/gerenciar-roles'
+      fullPath: '/gerenciar-roles/'
+      preLoaderRoute: typeof dashboardGerenciarRolesIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-servicos/': {
+      id: '/(dashboard)/gerenciar-servicos/'
+      path: '/gerenciar-servicos'
+      fullPath: '/gerenciar-servicos/'
+      preLoaderRoute: typeof dashboardGerenciarServicosIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-veiculos/': {
+      id: '/(dashboard)/gerenciar-veiculos/'
+      path: '/gerenciar-veiculos'
+      fullPath: '/gerenciar-veiculos/'
+      preLoaderRoute: typeof dashboardGerenciarVeiculosIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/integracoes/': {
+      id: '/(dashboard)/integracoes/'
+      path: '/integracoes'
+      fullPath: '/integracoes/'
+      preLoaderRoute: typeof dashboardIntegracoesIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/painel-mecanicos/': {
+      id: '/(dashboard)/painel-mecanicos/'
+      path: '/painel-mecanicos'
+      fullPath: '/painel-mecanicos/'
+      preLoaderRoute: typeof dashboardPainelMecanicosIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
     '/(public)/changelog/': {
@@ -794,34 +679,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicChangelogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(public)/consulta-publica/': {
-      id: '/(public)/consulta-publica/'
-      path: '/consulta-publica'
-      fullPath: '/consulta-publica/'
-      preLoaderRoute: typeof publicConsultaPublicaIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(public)/feedback/': {
-      id: '/(public)/feedback/'
-      path: '/feedback'
-      fullPath: '/feedback/'
-      preLoaderRoute: typeof publicFeedbackIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(public)/politica-de-privacidade/': {
-      id: '/(public)/politica-de-privacidade/'
-      path: '/politica-de-privacidade'
-      fullPath: '/politica-de-privacidade/'
-      preLoaderRoute: typeof publicPoliticaDePrivacidadeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(public)/termos-e-condicoes/': {
-      id: '/(public)/termos-e-condicoes/'
-      path: '/termos-e-condicoes'
-      fullPath: '/termos-e-condicoes/'
-      preLoaderRoute: typeof publicTermosECondicoesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -829,130 +686,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(dashboard)/(admin)/changelog-admin/': {
-      id: '/(dashboard)/(admin)/changelog-admin/'
-      path: '/changelog-admin'
-      fullPath: '/changelog-admin/'
-      preLoaderRoute: typeof dashboardadminChangelogAdminIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/controle-financeiro/': {
-      id: '/(dashboard)/(admin)/controle-financeiro/'
-      path: '/controle-financeiro'
-      fullPath: '/controle-financeiro/'
-      preLoaderRoute: typeof dashboardadminControleFinanceiroIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/feedback-admin/': {
-      id: '/(dashboard)/(admin)/feedback-admin/'
-      path: '/feedback-admin'
-      fullPath: '/feedback-admin/'
-      preLoaderRoute: typeof dashboardadminFeedbackAdminIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-acoes/': {
-      id: '/(dashboard)/(admin)/gerenciar-acoes/'
-      path: '/gerenciar-acoes'
-      fullPath: '/gerenciar-acoes/'
-      preLoaderRoute: typeof dashboardadminGerenciarAcoesIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-associacoes/': {
-      id: '/(dashboard)/(admin)/gerenciar-associacoes/'
-      path: '/gerenciar-associacoes'
-      fullPath: '/gerenciar-associacoes/'
-      preLoaderRoute: typeof dashboardadminGerenciarAssociacoesIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-aulas/': {
-      id: '/(dashboard)/(admin)/gerenciar-aulas/'
-      path: '/gerenciar-aulas'
-      fullPath: '/gerenciar-aulas/'
-      preLoaderRoute: typeof dashboardadminGerenciarAulasIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-clientes/': {
-      id: '/(dashboard)/(admin)/gerenciar-clientes/'
-      path: '/gerenciar-clientes'
-      fullPath: '/gerenciar-clientes/'
-      preLoaderRoute: typeof dashboardadminGerenciarClientesIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-cupons/': {
-      id: '/(dashboard)/(admin)/gerenciar-cupons/'
-      path: '/gerenciar-cupons'
-      fullPath: '/gerenciar-cupons/'
-      preLoaderRoute: typeof dashboardadminGerenciarCuponsIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-equipe/': {
-      id: '/(dashboard)/(admin)/gerenciar-equipe/'
-      path: '/gerenciar-equipe'
-      fullPath: '/gerenciar-equipe/'
-      preLoaderRoute: typeof dashboardadminGerenciarEquipeIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-planos/': {
-      id: '/(dashboard)/(admin)/gerenciar-planos/'
-      path: '/gerenciar-planos'
-      fullPath: '/gerenciar-planos/'
-      preLoaderRoute: typeof dashboardadminGerenciarPlanosIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-rede/': {
-      id: '/(dashboard)/(admin)/gerenciar-rede/'
-      path: '/gerenciar-rede'
-      fullPath: '/gerenciar-rede/'
-      preLoaderRoute: typeof dashboardadminGerenciarRedeIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-roles/': {
-      id: '/(dashboard)/(admin)/gerenciar-roles/'
-      path: '/gerenciar-roles'
-      fullPath: '/gerenciar-roles/'
-      preLoaderRoute: typeof dashboardadminGerenciarRolesIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-servicos/': {
-      id: '/(dashboard)/(admin)/gerenciar-servicos/'
-      path: '/gerenciar-servicos'
-      fullPath: '/gerenciar-servicos/'
-      preLoaderRoute: typeof dashboardadminGerenciarServicosIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-solicitacoes/': {
-      id: '/(dashboard)/(admin)/gerenciar-solicitacoes/'
-      path: '/gerenciar-solicitacoes'
-      fullPath: '/gerenciar-solicitacoes/'
-      preLoaderRoute: typeof dashboardadminGerenciarSolicitacoesIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-usuarios/': {
-      id: '/(dashboard)/(admin)/gerenciar-usuarios/'
-      path: '/gerenciar-usuarios'
-      fullPath: '/gerenciar-usuarios/'
-      preLoaderRoute: typeof dashboardadminGerenciarUsuariosIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/integracoes/': {
-      id: '/(dashboard)/(admin)/integracoes/'
-      path: '/integracoes'
-      fullPath: '/integracoes/'
-      preLoaderRoute: typeof dashboardadminIntegracoesIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/solicitacoes/$solicitacaoId/': {
-      id: '/(dashboard)/solicitacoes/$solicitacaoId/'
-      path: '/solicitacoes/$solicitacaoId'
-      fullPath: '/solicitacoes/$solicitacaoId/'
-      preLoaderRoute: typeof dashboardSolicitacoesSolicitacaoIdIndexRouteImport
+    '/(dashboard)/gerenciar-clientes/$clienteId/': {
+      id: '/(dashboard)/gerenciar-clientes/$clienteId/'
+      path: '/gerenciar-clientes/$clienteId'
+      fullPath: '/gerenciar-clientes/$clienteId/'
+      preLoaderRoute: typeof dashboardGerenciarClientesClienteIdIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
-    '/(dashboard)/solicitacoes/nova/': {
-      id: '/(dashboard)/solicitacoes/nova/'
-      path: '/solicitacoes/nova'
-      fullPath: '/solicitacoes/nova/'
-      preLoaderRoute: typeof dashboardSolicitacoesNovaIndexRouteImport
+    '/(dashboard)/gerenciar-clientes/novo/': {
+      id: '/(dashboard)/gerenciar-clientes/novo/'
+      path: '/gerenciar-clientes/novo'
+      fullPath: '/gerenciar-clientes/novo/'
+      preLoaderRoute: typeof dashboardGerenciarClientesNovoIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/': {
+      id: '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/'
+      path: '/gerenciar-ordens-servico/$ordemServicoId'
+      fullPath: '/gerenciar-ordens-servico/$ordemServicoId/'
+      preLoaderRoute: typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-ordens-servico/novo/': {
+      id: '/(dashboard)/gerenciar-ordens-servico/novo/'
+      path: '/gerenciar-ordens-servico/novo'
+      fullPath: '/gerenciar-ordens-servico/novo/'
+      preLoaderRoute: typeof dashboardGerenciarOrdensServicoNovoIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-pecas/$pecaId/': {
+      id: '/(dashboard)/gerenciar-pecas/$pecaId/'
+      path: '/gerenciar-pecas/$pecaId'
+      fullPath: '/gerenciar-pecas/$pecaId/'
+      preLoaderRoute: typeof dashboardGerenciarPecasPecaIdIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-pecas/novo/': {
+      id: '/(dashboard)/gerenciar-pecas/novo/'
+      path: '/gerenciar-pecas/novo'
+      fullPath: '/gerenciar-pecas/novo/'
+      preLoaderRoute: typeof dashboardGerenciarPecasNovoIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-servicos/$serviceId/': {
+      id: '/(dashboard)/gerenciar-servicos/$serviceId/'
+      path: '/gerenciar-servicos/$serviceId'
+      fullPath: '/gerenciar-servicos/$serviceId/'
+      preLoaderRoute: typeof dashboardGerenciarServicosServiceIdIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-servicos/novo/': {
+      id: '/(dashboard)/gerenciar-servicos/novo/'
+      path: '/gerenciar-servicos/novo'
+      fullPath: '/gerenciar-servicos/novo/'
+      preLoaderRoute: typeof dashboardGerenciarServicosNovoIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-veiculos/$veiculoId/': {
+      id: '/(dashboard)/gerenciar-veiculos/$veiculoId/'
+      path: '/gerenciar-veiculos/$veiculoId'
+      fullPath: '/gerenciar-veiculos/$veiculoId/'
+      preLoaderRoute: typeof dashboardGerenciarVeiculosVeiculoIdIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/gerenciar-veiculos/novo/': {
+      id: '/(dashboard)/gerenciar-veiculos/novo/'
+      path: '/gerenciar-veiculos/novo'
+      fullPath: '/gerenciar-veiculos/novo/'
+      preLoaderRoute: typeof dashboardGerenciarVeiculosNovoIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
+    }
+    '/(dashboard)/integracoes/$integrationId/': {
+      id: '/(dashboard)/integracoes/$integrationId/'
+      path: '/integracoes/$integrationId'
+      fullPath: '/integracoes/$integrationId/'
+      preLoaderRoute: typeof dashboardIntegracoesIntegrationIdIndexRouteImport
       parentRoute: typeof dashboardRouteRoute
     }
     '/(public)/convite/$token/': {
@@ -962,72 +770,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicConviteTokenIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(public)/preenchimento/$token/': {
-      id: '/(public)/preenchimento/$token/'
-      path: '/preenchimento/$token'
-      fullPath: '/preenchimento/$token/'
-      preLoaderRoute: typeof publicPreenchimentoTokenIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/webhooks/payments/': {
-      id: '/api/webhooks/payments/'
-      path: '/api/webhooks/payments'
-      fullPath: '/api/webhooks/payments/'
-      preLoaderRoute: typeof ApiWebhooksPaymentsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(dashboard)/(admin)/gerenciar-acoes/$acaoId/': {
-      id: '/(dashboard)/(admin)/gerenciar-acoes/$acaoId/'
-      path: '/gerenciar-acoes/$acaoId'
-      fullPath: '/gerenciar-acoes/$acaoId/'
-      preLoaderRoute: typeof dashboardadminGerenciarAcoesAcaoIdIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-servicos/$serviceId/': {
-      id: '/(dashboard)/(admin)/gerenciar-servicos/$serviceId/'
-      path: '/gerenciar-servicos/$serviceId'
-      fullPath: '/gerenciar-servicos/$serviceId/'
-      preLoaderRoute: typeof dashboardadminGerenciarServicosServiceIdIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-servicos/novo/': {
-      id: '/(dashboard)/(admin)/gerenciar-servicos/novo/'
-      path: '/gerenciar-servicos/novo'
-      fullPath: '/gerenciar-servicos/novo/'
-      preLoaderRoute: typeof dashboardadminGerenciarServicosNovoIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/gerenciar-usuarios/$userId/': {
-      id: '/(dashboard)/(admin)/gerenciar-usuarios/$userId/'
-      path: '/gerenciar-usuarios/$userId'
-      fullPath: '/gerenciar-usuarios/$userId/'
-      preLoaderRoute: typeof dashboardadminGerenciarUsuariosUserIdIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
-    }
-    '/(dashboard)/(admin)/integracoes/$integrationId/': {
-      id: '/(dashboard)/(admin)/integracoes/$integrationId/'
-      path: '/integracoes/$integrationId'
-      fullPath: '/integracoes/$integrationId/'
-      preLoaderRoute: typeof dashboardadminIntegracoesIntegrationIdIndexRouteImport
-      parentRoute: typeof dashboardadminRouteRoute
+    '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/': {
+      id: '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/'
+      path: '/gerenciar-ordens-servico/$ordemServicoId/imprimir'
+      fullPath: '/gerenciar-ordens-servico/$ordemServicoId/imprimir/'
+      preLoaderRoute: typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRouteImport
+      parentRoute: typeof dashboardRouteRoute
     }
   }
 }
 
 interface authRouteRouteChildren {
-  authCadastroCompletoIndexRoute: typeof authCadastroCompletoIndexRoute
   authForgotPasswordIndexRoute: typeof authForgotPasswordIndexRoute
   authLoginIndexRoute: typeof authLoginIndexRoute
-  authRegisterIndexRoute: typeof authRegisterIndexRoute
   authResetPasswordIndexRoute: typeof authResetPasswordIndexRoute
   authVerifyEmailIndexRoute: typeof authVerifyEmailIndexRoute
 }
 
 const authRouteRouteChildren: authRouteRouteChildren = {
-  authCadastroCompletoIndexRoute: authCadastroCompletoIndexRoute,
   authForgotPasswordIndexRoute: authForgotPasswordIndexRoute,
   authLoginIndexRoute: authLoginIndexRoute,
-  authRegisterIndexRoute: authRegisterIndexRoute,
   authResetPasswordIndexRoute: authResetPasswordIndexRoute,
   authVerifyEmailIndexRoute: authVerifyEmailIndexRoute,
 }
@@ -1036,100 +798,77 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 )
 
-interface dashboardadminRouteRouteChildren {
-  dashboardadminChangelogAdminIndexRoute: typeof dashboardadminChangelogAdminIndexRoute
-  dashboardadminControleFinanceiroIndexRoute: typeof dashboardadminControleFinanceiroIndexRoute
-  dashboardadminFeedbackAdminIndexRoute: typeof dashboardadminFeedbackAdminIndexRoute
-  dashboardadminGerenciarAcoesIndexRoute: typeof dashboardadminGerenciarAcoesIndexRoute
-  dashboardadminGerenciarAssociacoesIndexRoute: typeof dashboardadminGerenciarAssociacoesIndexRoute
-  dashboardadminGerenciarAulasIndexRoute: typeof dashboardadminGerenciarAulasIndexRoute
-  dashboardadminGerenciarClientesIndexRoute: typeof dashboardadminGerenciarClientesIndexRoute
-  dashboardadminGerenciarCuponsIndexRoute: typeof dashboardadminGerenciarCuponsIndexRoute
-  dashboardadminGerenciarEquipeIndexRoute: typeof dashboardadminGerenciarEquipeIndexRoute
-  dashboardadminGerenciarPlanosIndexRoute: typeof dashboardadminGerenciarPlanosIndexRoute
-  dashboardadminGerenciarRedeIndexRoute: typeof dashboardadminGerenciarRedeIndexRoute
-  dashboardadminGerenciarRolesIndexRoute: typeof dashboardadminGerenciarRolesIndexRoute
-  dashboardadminGerenciarServicosIndexRoute: typeof dashboardadminGerenciarServicosIndexRoute
-  dashboardadminGerenciarSolicitacoesIndexRoute: typeof dashboardadminGerenciarSolicitacoesIndexRoute
-  dashboardadminGerenciarUsuariosIndexRoute: typeof dashboardadminGerenciarUsuariosIndexRoute
-  dashboardadminIntegracoesIndexRoute: typeof dashboardadminIntegracoesIndexRoute
-  dashboardadminGerenciarAcoesAcaoIdIndexRoute: typeof dashboardadminGerenciarAcoesAcaoIdIndexRoute
-  dashboardadminGerenciarServicosServiceIdIndexRoute: typeof dashboardadminGerenciarServicosServiceIdIndexRoute
-  dashboardadminGerenciarServicosNovoIndexRoute: typeof dashboardadminGerenciarServicosNovoIndexRoute
-  dashboardadminGerenciarUsuariosUserIdIndexRoute: typeof dashboardadminGerenciarUsuariosUserIdIndexRoute
-  dashboardadminIntegracoesIntegrationIdIndexRoute: typeof dashboardadminIntegracoesIntegrationIdIndexRoute
-}
-
-const dashboardadminRouteRouteChildren: dashboardadminRouteRouteChildren = {
-  dashboardadminChangelogAdminIndexRoute:
-    dashboardadminChangelogAdminIndexRoute,
-  dashboardadminControleFinanceiroIndexRoute:
-    dashboardadminControleFinanceiroIndexRoute,
-  dashboardadminFeedbackAdminIndexRoute: dashboardadminFeedbackAdminIndexRoute,
-  dashboardadminGerenciarAcoesIndexRoute:
-    dashboardadminGerenciarAcoesIndexRoute,
-  dashboardadminGerenciarAssociacoesIndexRoute:
-    dashboardadminGerenciarAssociacoesIndexRoute,
-  dashboardadminGerenciarAulasIndexRoute:
-    dashboardadminGerenciarAulasIndexRoute,
-  dashboardadminGerenciarClientesIndexRoute:
-    dashboardadminGerenciarClientesIndexRoute,
-  dashboardadminGerenciarCuponsIndexRoute:
-    dashboardadminGerenciarCuponsIndexRoute,
-  dashboardadminGerenciarEquipeIndexRoute:
-    dashboardadminGerenciarEquipeIndexRoute,
-  dashboardadminGerenciarPlanosIndexRoute:
-    dashboardadminGerenciarPlanosIndexRoute,
-  dashboardadminGerenciarRedeIndexRoute: dashboardadminGerenciarRedeIndexRoute,
-  dashboardadminGerenciarRolesIndexRoute:
-    dashboardadminGerenciarRolesIndexRoute,
-  dashboardadminGerenciarServicosIndexRoute:
-    dashboardadminGerenciarServicosIndexRoute,
-  dashboardadminGerenciarSolicitacoesIndexRoute:
-    dashboardadminGerenciarSolicitacoesIndexRoute,
-  dashboardadminGerenciarUsuariosIndexRoute:
-    dashboardadminGerenciarUsuariosIndexRoute,
-  dashboardadminIntegracoesIndexRoute: dashboardadminIntegracoesIndexRoute,
-  dashboardadminGerenciarAcoesAcaoIdIndexRoute:
-    dashboardadminGerenciarAcoesAcaoIdIndexRoute,
-  dashboardadminGerenciarServicosServiceIdIndexRoute:
-    dashboardadminGerenciarServicosServiceIdIndexRoute,
-  dashboardadminGerenciarServicosNovoIndexRoute:
-    dashboardadminGerenciarServicosNovoIndexRoute,
-  dashboardadminGerenciarUsuariosUserIdIndexRoute:
-    dashboardadminGerenciarUsuariosUserIdIndexRoute,
-  dashboardadminIntegracoesIntegrationIdIndexRoute:
-    dashboardadminIntegracoesIntegrationIdIndexRoute,
-}
-
-const dashboardadminRouteRouteWithChildren =
-  dashboardadminRouteRoute._addFileChildren(dashboardadminRouteRouteChildren)
-
 interface dashboardRouteRouteChildren {
-  dashboardadminRouteRoute: typeof dashboardadminRouteRouteWithChildren
-  dashboardAulasIndexRoute: typeof dashboardAulasIndexRoute
+  dashboardChangelogAdminIndexRoute: typeof dashboardChangelogAdminIndexRoute
   dashboardConfiguracoesIndexRoute: typeof dashboardConfiguracoesIndexRoute
   dashboardDashboardIndexRoute: typeof dashboardDashboardIndexRoute
-  dashboardMinhaRedeIndexRoute: typeof dashboardMinhaRedeIndexRoute
-  dashboardSaldoIndexRoute: typeof dashboardSaldoIndexRoute
-  dashboardServicosIndexRoute: typeof dashboardServicosIndexRoute
-  dashboardSolicitacoesIndexRoute: typeof dashboardSolicitacoesIndexRoute
-  dashboardSolicitacoesSolicitacaoIdIndexRoute: typeof dashboardSolicitacoesSolicitacaoIdIndexRoute
-  dashboardSolicitacoesNovaIndexRoute: typeof dashboardSolicitacoesNovaIndexRoute
+  dashboardFeedbackAdminIndexRoute: typeof dashboardFeedbackAdminIndexRoute
+  dashboardGerenciarAutomacoesIndexRoute: typeof dashboardGerenciarAutomacoesIndexRoute
+  dashboardGerenciarClientesIndexRoute: typeof dashboardGerenciarClientesIndexRoute
+  dashboardGerenciarCrmIndexRoute: typeof dashboardGerenciarCrmIndexRoute
+  dashboardGerenciarEquipeIndexRoute: typeof dashboardGerenciarEquipeIndexRoute
+  dashboardGerenciarOrdensServicoIndexRoute: typeof dashboardGerenciarOrdensServicoIndexRoute
+  dashboardGerenciarPecasIndexRoute: typeof dashboardGerenciarPecasIndexRoute
+  dashboardGerenciarRolesIndexRoute: typeof dashboardGerenciarRolesIndexRoute
+  dashboardGerenciarServicosIndexRoute: typeof dashboardGerenciarServicosIndexRoute
+  dashboardGerenciarVeiculosIndexRoute: typeof dashboardGerenciarVeiculosIndexRoute
+  dashboardIntegracoesIndexRoute: typeof dashboardIntegracoesIndexRoute
+  dashboardPainelMecanicosIndexRoute: typeof dashboardPainelMecanicosIndexRoute
+  dashboardGerenciarClientesClienteIdIndexRoute: typeof dashboardGerenciarClientesClienteIdIndexRoute
+  dashboardGerenciarClientesNovoIndexRoute: typeof dashboardGerenciarClientesNovoIndexRoute
+  dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute: typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
+  dashboardGerenciarOrdensServicoNovoIndexRoute: typeof dashboardGerenciarOrdensServicoNovoIndexRoute
+  dashboardGerenciarPecasPecaIdIndexRoute: typeof dashboardGerenciarPecasPecaIdIndexRoute
+  dashboardGerenciarPecasNovoIndexRoute: typeof dashboardGerenciarPecasNovoIndexRoute
+  dashboardGerenciarServicosServiceIdIndexRoute: typeof dashboardGerenciarServicosServiceIdIndexRoute
+  dashboardGerenciarServicosNovoIndexRoute: typeof dashboardGerenciarServicosNovoIndexRoute
+  dashboardGerenciarVeiculosVeiculoIdIndexRoute: typeof dashboardGerenciarVeiculosVeiculoIdIndexRoute
+  dashboardGerenciarVeiculosNovoIndexRoute: typeof dashboardGerenciarVeiculosNovoIndexRoute
+  dashboardIntegracoesIntegrationIdIndexRoute: typeof dashboardIntegracoesIntegrationIdIndexRoute
+  dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute: typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 
 const dashboardRouteRouteChildren: dashboardRouteRouteChildren = {
-  dashboardadminRouteRoute: dashboardadminRouteRouteWithChildren,
-  dashboardAulasIndexRoute: dashboardAulasIndexRoute,
+  dashboardChangelogAdminIndexRoute: dashboardChangelogAdminIndexRoute,
   dashboardConfiguracoesIndexRoute: dashboardConfiguracoesIndexRoute,
   dashboardDashboardIndexRoute: dashboardDashboardIndexRoute,
-  dashboardMinhaRedeIndexRoute: dashboardMinhaRedeIndexRoute,
-  dashboardSaldoIndexRoute: dashboardSaldoIndexRoute,
-  dashboardServicosIndexRoute: dashboardServicosIndexRoute,
-  dashboardSolicitacoesIndexRoute: dashboardSolicitacoesIndexRoute,
-  dashboardSolicitacoesSolicitacaoIdIndexRoute:
-    dashboardSolicitacoesSolicitacaoIdIndexRoute,
-  dashboardSolicitacoesNovaIndexRoute: dashboardSolicitacoesNovaIndexRoute,
+  dashboardFeedbackAdminIndexRoute: dashboardFeedbackAdminIndexRoute,
+  dashboardGerenciarAutomacoesIndexRoute:
+    dashboardGerenciarAutomacoesIndexRoute,
+  dashboardGerenciarClientesIndexRoute: dashboardGerenciarClientesIndexRoute,
+  dashboardGerenciarCrmIndexRoute: dashboardGerenciarCrmIndexRoute,
+  dashboardGerenciarEquipeIndexRoute: dashboardGerenciarEquipeIndexRoute,
+  dashboardGerenciarOrdensServicoIndexRoute:
+    dashboardGerenciarOrdensServicoIndexRoute,
+  dashboardGerenciarPecasIndexRoute: dashboardGerenciarPecasIndexRoute,
+  dashboardGerenciarRolesIndexRoute: dashboardGerenciarRolesIndexRoute,
+  dashboardGerenciarServicosIndexRoute: dashboardGerenciarServicosIndexRoute,
+  dashboardGerenciarVeiculosIndexRoute: dashboardGerenciarVeiculosIndexRoute,
+  dashboardIntegracoesIndexRoute: dashboardIntegracoesIndexRoute,
+  dashboardPainelMecanicosIndexRoute: dashboardPainelMecanicosIndexRoute,
+  dashboardGerenciarClientesClienteIdIndexRoute:
+    dashboardGerenciarClientesClienteIdIndexRoute,
+  dashboardGerenciarClientesNovoIndexRoute:
+    dashboardGerenciarClientesNovoIndexRoute,
+  dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute:
+    dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute,
+  dashboardGerenciarOrdensServicoNovoIndexRoute:
+    dashboardGerenciarOrdensServicoNovoIndexRoute,
+  dashboardGerenciarPecasPecaIdIndexRoute:
+    dashboardGerenciarPecasPecaIdIndexRoute,
+  dashboardGerenciarPecasNovoIndexRoute: dashboardGerenciarPecasNovoIndexRoute,
+  dashboardGerenciarServicosServiceIdIndexRoute:
+    dashboardGerenciarServicosServiceIdIndexRoute,
+  dashboardGerenciarServicosNovoIndexRoute:
+    dashboardGerenciarServicosNovoIndexRoute,
+  dashboardGerenciarVeiculosVeiculoIdIndexRoute:
+    dashboardGerenciarVeiculosVeiculoIdIndexRoute,
+  dashboardGerenciarVeiculosNovoIndexRoute:
+    dashboardGerenciarVeiculosNovoIndexRoute,
+  dashboardIntegracoesIntegrationIdIndexRoute:
+    dashboardIntegracoesIntegrationIdIndexRoute,
+  dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute:
+    dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute,
 }
 
 const dashboardRouteRouteWithChildren = dashboardRouteRoute._addFileChildren(
@@ -1143,13 +882,7 @@ const rootRouteChildren: RootRouteChildren = {
   SetupIndexRoute: SetupIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   publicChangelogIndexRoute: publicChangelogIndexRoute,
-  publicConsultaPublicaIndexRoute: publicConsultaPublicaIndexRoute,
-  publicFeedbackIndexRoute: publicFeedbackIndexRoute,
-  publicPoliticaDePrivacidadeIndexRoute: publicPoliticaDePrivacidadeIndexRoute,
-  publicTermosECondicoesIndexRoute: publicTermosECondicoesIndexRoute,
   publicConviteTokenIndexRoute: publicConviteTokenIndexRoute,
-  publicPreenchimentoTokenIndexRoute: publicPreenchimentoTokenIndexRoute,
-  ApiWebhooksPaymentsIndexRoute: ApiWebhooksPaymentsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

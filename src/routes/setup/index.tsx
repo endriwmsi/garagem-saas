@@ -32,7 +32,7 @@ export const Route = createFileRoute("/setup/")({
 	},
 	head: () => ({
 		meta: [
-			{ title: "Configuração inicial — Abyo" },
+			{ title: "Configuração inicial — Garagem SaaS" },
 			{
 				name: "description",
 				content: "Configure a conta owner na primeira execução da plataforma.",
@@ -48,7 +48,13 @@ function SetupPage() {
 
 	const form = useForm<CreateOwnerInput>({
 		resolver: zodResolver(createOwnerSchema),
-		defaultValues: { companyName: "", name: "", email: "", password: "" },
+		defaultValues: {
+			companyName: "",
+			name: "",
+			username: "",
+			email: "",
+			password: "",
+		},
 	});
 
 	async function onSubmit(values: CreateOwnerInput) {
@@ -100,6 +106,20 @@ function SetupPage() {
 									<FormLabel>Seu nome</FormLabel>
 									<FormControl>
 										<Input autoComplete="name" {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="username"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Usuário</FormLabel>
+									<FormControl>
+										<Input autoComplete="username" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

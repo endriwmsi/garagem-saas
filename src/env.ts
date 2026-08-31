@@ -6,14 +6,13 @@ export const env = createEnv({
 		DATABASE_URL: z.url(),
 		BETTER_AUTH_URL: z.url(),
 		BETTER_AUTH_SECRET: z.string(),
-		LICENSE_KEY: z.string(),
 
 		// Chave simétrica (32 bytes, base64) usada por
 		// `shared/lib/gateway-credentials.ts` pra cifrar (AES-256-GCM) as
-		// credenciais de gateway de pagamento salvas em
-		// `payment_gateway_config.credentialsCiphertext` — cada instalação gera
-		// a própria (ex.: `openssl rand -base64 32`). O provider ativo (Woovi,
-		// Asaas, ...) e suas chaves não moram mais em env var, ficam
+		// credenciais de provider de WhatsApp salvas em
+		// `whatsapp_gateway_config.credentialsCiphertext` — cada instalação gera
+		// a própria (ex.: `openssl rand -base64 32`). O provider ativo (Meta
+		// Cloud API, Evolution/Z-API) e suas chaves não moram em env var, ficam
 		// configuráveis pela tela `/integracoes`.
 		GATEWAY_CREDENTIALS_KEY: z.string(),
 
@@ -26,11 +25,6 @@ export const env = createEnv({
 		// E-mail transacional (Resend).
 		RESEND_API_KEY: z.string(),
 		RESEND_FROM_EMAIL: z.string(),
-
-		// Web Push (VAPID) — notificações push do PWA.
-		VAPID_PUBLIC_KEY: z.string(),
-		VAPID_PRIVATE_KEY: z.string(),
-		VAPID_SUBJECT: z.string(),
 	},
 
 	/**

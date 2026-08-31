@@ -1,6 +1,5 @@
 import {
 	boolean,
-	date,
 	integer,
 	jsonb,
 	pgTable,
@@ -44,33 +43,6 @@ export const seatInvitation = pgTable("seat_invitation", {
 	createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
-export const licenseState = pgTable("license_state", {
-	id: text()
-		.primaryKey()
-		.$defaultFn(() => uuidv7()),
-	lastValidatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-	warningShownAt: timestamp({ withTimezone: true }),
-	payload: jsonb().notNull(),
-});
-
-// Ciclo de cobrança do contrato (fora do JWT de licença) — singleton, 1
-// linha. `cycleEndsAt` só é editado via acesso direto ao banco (nunca por
-// rota/UI do app), pelo operador da instalação. `creationBlockedAt` é
-// derivado: só o cron diário (`check-license-cycle.ts`) escreve nela,
-// comparando a data de hoje com `cycleEndsAt` — editar só a data já basta,
-// o cron reconcilia o bloqueio nos dois sentidos no próximo dia.
-export const licenseCycle = pgTable("license_cycle", {
-	id: text()
-		.primaryKey()
-		.$defaultFn(() => uuidv7()),
-	cycleEndsAt: date({ mode: "date" }),
-	creationBlockedAt: timestamp({ withTimezone: true }),
-	updatedAt: timestamp({ withTimezone: true })
-		.notNull()
-		.defaultNow()
-		.$onUpdate(() => new Date()),
-});
-
 export const auditLog = pgTable("audit_log", {
 	id: text()
 		.primaryKey()
@@ -90,12 +62,11 @@ export const instanceSettings = pgTable("instance_settings", {
 	companyName: text(),
 	logoUrl: text(),
 	primaryColor: text(),
-	publicSignupEnabled: boolean().notNull().default(true),
-	signupClosedMessage: text(),
-	// Duração do trial (seção 5.8) aplicada a todo cadastro novo de member —
-	// substitui a constante fixa que existia em `register-member.ts`, agora
-	// configurável por um seat com `configuracoes:manage`.
-	trialDurationDays: integer().notNull().default(7),
+	// Valor da hora trabalhada da oficina — base do cálculo automático de
+	// preço de item de serviço cobrado por tempo (ver
+	// `ordemServicoItemServico.minutosTrabalhados`), mesma disciplina de
+	// "preço calculado nunca aceito do client" do resto do domínio.
+	valorHoraCentavos: integer().notNull().default(0),
 	createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 	updatedAt: timestamp({ withTimezone: true })
 		.notNull()

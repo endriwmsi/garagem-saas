@@ -3,10 +3,9 @@ import { GripVertical } from "lucide-react";
 import { useContext } from "react";
 import type { schema } from "#/core/db";
 import { Badge } from "#/shared/components/ui/badge";
+import { formatCentsToBRL } from "#/shared/components/ui/currency-input";
 import {
-	SERVICE_CATEGORY_BADGE_CLASSES,
-	SERVICE_CATEGORY_LABELS,
-	SERVICE_FEATURE_BADGES,
+	SERVICE_RECORRENTE_BADGE_CLASSES,
 	SERVICE_STATUS_BADGE_CLASSES,
 } from "../lib/service-badges";
 import { ServiceRowActions } from "./service-row-actions";
@@ -54,16 +53,38 @@ export function getServiceColumns(
 		{
 			id: "category",
 			header: () => <div className="text-center">Categoria</div>,
-			cell: ({ row }) => {
-				const { category } = row.original;
-				return (
-					<div className="text-center text-muted-foreground">
-						<Badge className={SERVICE_CATEGORY_BADGE_CLASSES[category]}>
-							{SERVICE_CATEGORY_LABELS[category]}
+			cell: ({ row }) => (
+				<div className="flex flex-col items-center gap-1">
+					<span className="text-muted-foreground">
+						{row.original.category ?? "—"}
+					</span>
+					{row.original.isRecorrente && (
+						<Badge className={SERVICE_RECORRENTE_BADGE_CLASSES}>
+							a cada {row.original.intervaloDiasRecomendado} dias
 						</Badge>
-					</div>
-				);
-			},
+					)}
+				</div>
+			),
+		},
+		{
+			id: "price",
+			header: () => <div className="text-right">Preço</div>,
+			cell: ({ row }) => (
+				<div className="text-right">
+					{formatCentsToBRL(row.original.basePriceInCents)}
+				</div>
+			),
+		},
+		{
+			id: "estimatedMinutes",
+			header: () => <div className="text-right">Tempo estimado</div>,
+			cell: ({ row }) => (
+				<div className="text-right text-muted-foreground">
+					{row.original.estimatedMinutes
+						? `${row.original.estimatedMinutes} min`
+						: "—"}
+				</div>
+			),
 		},
 		{
 			id: "status",
@@ -81,27 +102,6 @@ export function getServiceColumns(
 					</Badge>
 				</div>
 			),
-		},
-		{
-			id: "features",
-			header: "Funcionalidades",
-			cell: ({ row }) => {
-				const active = SERVICE_FEATURE_BADGES.filter(
-					(feature) => row.original[feature.key],
-				);
-				if (active.length === 0) {
-					return <span className="text-sm text-muted-foreground">—</span>;
-				}
-				return (
-					<div className="flex flex-wrap gap-1">
-						{active.map((feature) => (
-							<Badge key={feature.key} className={feature.className}>
-								{feature.label}
-							</Badge>
-						))}
-					</div>
-				);
-			},
 		},
 		{
 			id: "actions",

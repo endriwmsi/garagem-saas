@@ -5,31 +5,7 @@ import {
 	getActiveAnnouncements,
 	listAnnouncements,
 } from "../server/get-announcements";
-import { getLatestAcoes } from "../server/get-latest-acoes";
-import { getMetrics } from "../server/get-metrics";
-import { getPodium } from "../server/get-podium";
 import { updateAnnouncement } from "../server/update-announcement";
-
-export function useDashboardMetrics() {
-	return useQuery({
-		queryKey: ["dashboard-metrics"],
-		queryFn: () => getMetrics(),
-	});
-}
-
-export function usePodium() {
-	return useQuery({
-		queryKey: ["dashboard-podium"],
-		queryFn: () => getPodium(),
-	});
-}
-
-export function useLatestAcoes() {
-	return useQuery({
-		queryKey: ["dashboard-latest-acoes"],
-		queryFn: () => getLatestAcoes(),
-	});
-}
 
 export function useActiveAnnouncements(options?: { enabled?: boolean }) {
 	return useQuery({

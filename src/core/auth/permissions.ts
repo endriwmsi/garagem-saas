@@ -1,22 +1,26 @@
-// Statements de access control (seção 5.2). Isto é só o *shape* TypeScript da
-// coluna `role.permissions` (jsonb) — não é a API de access-control do plugin
+// Statements de access control. Isto é só o *shape* TypeScript da coluna
+// `role.permissions` (jsonb) — não é a API de access-control do plugin
 // `admin` do Better Auth. Roles são linhas de banco, editáveis em runtime por
-// um seat; ver a decisão de RBAC no plano de implementação.
+// um usuário com `seats:manage` (ver `src/domain/roles`).
 export const statements = {
-	envios: ["read", "process", "export", "delete", "notify"],
+	// Domínios do negócio novo (oficina) — Fases 2 a 10 do plano de
+	// implementação vão preencher o código por trás de cada um.
+	clientes: ["read", "create", "update", "delete"],
+	veiculos: ["read", "create", "update", "delete"],
+	ordens_servico: ["read", "create", "update", "delete", "approve", "notify"],
+	pecas: ["read", "create", "update", "delete"],
+	estoque: ["read", "manage"],
+	crm: ["read", "manage"],
+	automacoes: ["read", "manage"],
+	equipe: ["read", "create", "update", "delete", "manage_salario"],
+
+	// Infra genérica, herdada do abyo-platform sem mudança de escopo.
 	servicos: ["read", "create", "update", "delete"],
-	usuarios: ["read", "approve", "update", "ban", "delete", "export"],
 	seats: ["read", "manage"],
-	acoes: ["read", "manage"],
-	financeiro: ["read", "approve_withdrawals", "manage_coupons"],
-	fichas: ["read", "process"],
 	conteudo: ["manage"],
 	relatorios: ["read"],
 	configuracoes: ["manage"],
-	planos: ["read", "manage"],
-	assinaturas: ["manage"],
-	rede: ["read", "manage_prices"],
-	aulas: ["read", "manage"],
+	financeiro: ["read", "manage"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type Resource = keyof typeof statements;

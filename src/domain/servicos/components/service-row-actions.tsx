@@ -55,9 +55,8 @@ export function ServiceRowActions({
 					<AlertDialogHeader>
 						<AlertDialogTitle>Excluir "{service.title}"?</AlertDialogTitle>
 						<AlertDialogDescription>
-							Esta ação é <strong>irreversível</strong>. Solicitações já
-							vinculadas a este serviço não são afetadas, mas ele deixa de
-							aparecer no catálogo imediatamente.
+							Esta ação é <strong>irreversível</strong>. Ele deixa de aparecer
+							no catálogo imediatamente.
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>

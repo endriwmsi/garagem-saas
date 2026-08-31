@@ -1,91 +1,67 @@
 import {
-	IconAffiliate,
+	IconBolt,
 	IconBriefcase,
-	IconBuilding,
-	IconCash,
-	IconCreditCard,
-	IconFileText,
+	IconCar,
+	IconClipboardList,
 	IconLayoutDashboard,
-	IconLayoutGrid,
+	IconLayoutKanban,
 	IconMessageCircle,
 	IconNews,
-	IconPlayerPlay,
+	IconPackage,
 	IconPlug,
-	IconSearch,
-	IconSend,
 	IconShieldCheck,
-	IconSpeakerphone,
-	IconTicket,
-	IconUserPlus,
-	IconUsers,
+	IconTool,
+	IconUserCircle,
 	IconUsersGroup,
-	IconVideo,
-	IconWallet,
 } from "@tabler/icons-react";
 import type { NavItem } from "../types/dashboard";
 
-export const SEAT_NAV_ITEMS: NavItem[] = [
+// Todo usuário com acesso ao dashboard é da equipe da oficina — não existe
+// mais portal de autosserviço pro cliente final (ele só recebe mensagem por
+// WhatsApp).
+export const NAV_ITEMS: NavItem[] = [
 	{ title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboard },
 	{
-		title: "Associações",
-		url: "/gerenciar-associacoes",
-		icon: IconBuilding,
-		permission: "servicos:read",
+		title: "Ordens de Serviço",
+		url: "/gerenciar-ordens-servico",
+		icon: IconClipboardList,
+		permission: "ordens_servico:read",
 	},
 	{
-		title: "Ações",
-		url: "/gerenciar-acoes",
-		icon: IconSpeakerphone,
-		permission: "acoes:read",
+		title: "CRM",
+		url: "/gerenciar-crm",
+		icon: IconLayoutKanban,
+		permission: "ordens_servico:read",
+	},
+	{
+		title: "Painel de Mecânicos",
+		url: "/painel-mecanicos",
+		icon: IconTool,
+		permission: "ordens_servico:read",
+	},
+	{
+		title: "Clientes",
+		url: "/gerenciar-clientes",
+		icon: IconUserCircle,
+		permission: "clientes:read",
+	},
+	{
+		title: "Veículos",
+		url: "/gerenciar-veiculos",
+		icon: IconCar,
+		permission: "veiculos:read",
+	},
+	{
+		title: "Peças",
+		url: "/gerenciar-pecas",
+		icon: IconPackage,
+		permission: "pecas:read",
 	},
 	{
 		title: "Serviços",
 		url: "/gerenciar-servicos",
 		icon: IconBriefcase,
 		permission: "servicos:read",
-	},
-	{ title: "Aulas", url: "/aulas", icon: IconPlayerPlay },
-	{
-		title: "Gerenciar aulas",
-		url: "/gerenciar-aulas",
-		icon: IconVideo,
-		permission: "aulas:read",
-	},
-	{
-		title: "Solicitações",
-		url: "/gerenciar-solicitacoes",
-		icon: IconSend,
-		permission: "envios:read",
-	},
-	{
-		title: "Clientes",
-		url: "/gerenciar-clientes",
-		icon: IconFileText,
-		permission: "fichas:read",
-	},
-	{
-		title: "Usuários",
-		url: "/gerenciar-usuarios",
-		icon: IconUsers,
-		permission: "usuarios:read",
-	},
-	{
-		title: "Cupons",
-		url: "/gerenciar-cupons",
-		icon: IconTicket,
-		permission: "financeiro:read",
-	},
-	{
-		title: "Financeiro",
-		url: "/controle-financeiro",
-		icon: IconCash,
-		permission: "financeiro:read",
-	},
-	{
-		title: "Planos",
-		url: "/gerenciar-planos",
-		icon: IconCreditCard,
-		permission: "planos:read",
 	},
 	{
 		title: "Roles",
@@ -100,10 +76,10 @@ export const SEAT_NAV_ITEMS: NavItem[] = [
 		permission: "seats:read",
 	},
 	{
-		title: "Rede de Indicações",
-		url: "/gerenciar-rede",
-		icon: IconAffiliate,
-		permission: "rede:read",
+		title: "Automações",
+		url: "/gerenciar-automacoes",
+		icon: IconBolt,
+		permission: "automacoes:read",
 	},
 	{
 		title: "Integrações",
@@ -125,47 +101,12 @@ export const SEAT_NAV_ITEMS: NavItem[] = [
 	},
 ];
 
-export const MEMBER_NAV_ITEMS: NavItem[] = [
-	{ title: "Inicio", url: "/dashboard", icon: IconLayoutDashboard },
-	{ title: "Serviços", url: "/servicos", icon: IconLayoutGrid },
-	{ title: "Aulas", url: "/aulas", icon: IconPlayerPlay },
-	{ title: "Minhas solicitações", url: "/solicitacoes", icon: IconSend },
-	{ title: "Minha rede", url: "/minha-rede", icon: IconUserPlus },
-	{ title: "Meu saldo", url: "/saldo", icon: IconWallet },
-	{ title: "Consulta Status", url: "/consulta-publica", icon: IconSearch },
-	{
-		title: "Assinatura",
-		url: "/configuracoes",
-		icon: IconCreditCard,
-		search: { tab: "assinatura" },
-	},
-];
-
-export const SEAT_DOCK_ITEMS: NavItem[] = [
+export const DOCK_ITEMS: NavItem[] = [
 	{ title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboard },
 	{
-		title: "Ações",
-		url: "/gerenciar-acoes",
-		icon: IconSpeakerphone,
-		permission: "acoes:read",
+		title: "OS",
+		url: "/gerenciar-ordens-servico",
+		icon: IconClipboardList,
+		permission: "ordens_servico:read",
 	},
-	{
-		title: "Solicitações",
-		url: "/gerenciar-solicitacoes",
-		icon: IconSend,
-		permission: "envios:read",
-	},
-	{
-		title: "Clientes",
-		url: "/gerenciar-clientes",
-		icon: IconFileText,
-		permission: "fichas:read",
-	},
-];
-
-export const MEMBER_DOCK_ITEMS: NavItem[] = [
-	{ title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboard },
-	{ title: "Serviços", url: "/servicos", icon: IconLayoutGrid },
-	{ title: "Solicitações", url: "/solicitacoes", icon: IconSend },
-	{ title: "Indicações", url: "/indicacoes", icon: IconUserPlus },
 ];

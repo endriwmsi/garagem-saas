@@ -3,12 +3,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { motion, type Variants } from "framer-motion";
 import { useState } from "react";
 
-import { authClient } from "#/core/auth/client";
 import { hasPermission } from "#/core/auth/permissions";
-import {
-	MEMBER_NAV_ITEMS,
-	SEAT_NAV_ITEMS,
-} from "#/domain/dashboard/lib/constants";
+import { NAV_ITEMS } from "#/domain/dashboard/lib/constants";
 import { useMyPermissions } from "#/domain/roles/hooks/use-roles";
 import {
 	Collapsible,
@@ -57,20 +53,13 @@ export function NavMain() {
 	const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 	const [hoveredSubItem, setHoveredSubItem] = useState<string | null>(null);
 
-	const { data: session } = authClient.useSession();
-	const isSeat = session?.user.accountType === "seat";
 	const permissionsQuery = useMyPermissions();
 
-	const items = isSeat
-		? SEAT_NAV_ITEMS.filter((item) => {
-				if (!item.permission) return true;
-				if (permissionsQuery.data?.isOwner) return true;
-				return hasPermission(
-					permissionsQuery.data?.permissions,
-					item.permission,
-				);
-			})
-		: MEMBER_NAV_ITEMS;
+	const items = NAV_ITEMS.filter((item) => {
+		if (!item.permission) return true;
+		if (permissionsQuery.data?.isOwner) return true;
+		return hasPermission(permissionsQuery.data?.permissions, item.permission);
+	});
 
 	const toggleItem = (title: string) => {
 		setOpenItems((prev) =>

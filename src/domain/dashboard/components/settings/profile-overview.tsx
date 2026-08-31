@@ -1,8 +1,6 @@
-import { Check } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useUpdateProfile } from "#/domain/settings/hooks/use-settings";
-import { Badge } from "#/shared/components/ui/badge";
 import { Card, CardContent } from "#/shared/components/ui/card";
 import { Separator } from "#/shared/components/ui/separator";
 import {
@@ -32,20 +30,16 @@ interface UserProfile {
 	cep?: string | null;
 }
 
-type SettingsTab = "perfil" | "assinatura" | "seguranca" | "instalacao";
+type SettingsTab = "perfil" | "seguranca" | "instalacao";
 
 interface ProfileOverviewProps {
 	user: UserProfile;
-	isSubscriptionActive: boolean;
-	subscriptionContent: React.ReactNode;
 	installationContent?: React.ReactNode;
 	defaultTab?: SettingsTab;
 }
 
 export function ProfileOverview({
 	user,
-	isSubscriptionActive,
-	subscriptionContent,
 	installationContent,
 	defaultTab = "perfil",
 }: ProfileOverviewProps) {
@@ -101,11 +95,6 @@ export function ProfileOverview({
 									<h1 className="text-lg font-bold xl:text-xl">
 										{profileValues.name}
 									</h1>
-									{isSubscriptionActive && (
-										<Badge variant="secondary" className="text-xs">
-											<Check className="h-4 w-4 text-green-500" />
-										</Badge>
-									)}
 								</div>
 								<p className="mt-1 text-xs text-muted-foreground xl:text-sm">
 									{profileValues.email}
@@ -117,7 +106,6 @@ export function ProfileOverview({
 					<Tabs key={defaultTab} defaultValue={defaultTab}>
 						<TabsList className="w-full border bg-linear-to-br from-neutral-100 via-neutral-100 to-neutral-200 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-800">
 							<TabsTrigger value="perfil">Perfil</TabsTrigger>
-							<TabsTrigger value="assinatura">Assinatura</TabsTrigger>
 							<TabsTrigger value="seguranca">Segurança</TabsTrigger>
 							{installationContent && (
 								<TabsTrigger value="instalacao">Instalação</TabsTrigger>
@@ -135,10 +123,6 @@ export function ProfileOverview({
 									/>
 								</CardContent>
 							</Card>
-						</TabsContent>
-
-						<TabsContent value="assinatura" className="mt-6">
-							{subscriptionContent}
 						</TabsContent>
 
 						<TabsContent value="seguranca" className="mt-6">

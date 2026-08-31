@@ -1,12 +1,8 @@
 import { IconMenu2 } from "@tabler/icons-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { authClient } from "#/core/auth/client";
 import { hasPermission } from "#/core/auth/permissions";
-import {
-	MEMBER_DOCK_ITEMS,
-	SEAT_DOCK_ITEMS,
-} from "#/domain/dashboard/lib/constants";
+import { DOCK_ITEMS } from "#/domain/dashboard/lib/constants";
 import { useMyPermissions } from "#/domain/roles/hooks/use-roles";
 import { useSidebar } from "#/shared/components/ui/sidebar";
 import { cn } from "#/shared/lib/utils";
@@ -14,20 +10,13 @@ import { cn } from "#/shared/lib/utils";
 export function MobileDock() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const { setOpenMobile } = useSidebar();
-	const { data: session } = authClient.useSession();
-	const isSeat = session?.user.accountType === "seat";
 	const permissionsQuery = useMyPermissions();
 
-	const items = isSeat
-		? SEAT_DOCK_ITEMS.filter((item) => {
-				if (!item.permission) return true;
-				if (permissionsQuery.data?.isOwner) return true;
-				return hasPermission(
-					permissionsQuery.data?.permissions,
-					item.permission,
-				);
-			})
-		: MEMBER_DOCK_ITEMS;
+	const items = DOCK_ITEMS.filter((item) => {
+		if (!item.permission) return true;
+		if (permissionsQuery.data?.isOwner) return true;
+		return hasPermission(permissionsQuery.data?.permissions, item.permission);
+	});
 
 	const isActive = (url: string) =>
 		pathname === url || pathname.startsWith(`${url}/`);

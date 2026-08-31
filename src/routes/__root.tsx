@@ -6,10 +6,8 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { useEffect } from "react";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "#/core/providers/theme-provider";
-import { initInstallPromptCapture } from "#/domain/onboarding/lib/install-prompt";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
 
@@ -28,33 +26,17 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
-				title: "Abyo",
+				title: "Garagem SaaS",
 			},
 			{
 				name: "theme-color",
 				content: "#39d59f",
-			},
-			{
-				name: "apple-mobile-web-app-capable",
-				content: "yes",
-			},
-			{
-				name: "apple-mobile-web-app-status-bar-style",
-				content: "default",
 			},
 		],
 		links: [
 			{
 				rel: "stylesheet",
 				href: appCss,
-			},
-			{
-				rel: "manifest",
-				href: "/manifest.json",
-			},
-			{
-				rel: "apple-touch-icon",
-				href: "/apple-touch-icon.png",
 			},
 		],
 	}),
@@ -63,10 +45,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-	useEffect(() => {
-		initInstallPromptCapture();
-	}, []);
-
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>

@@ -1,6 +1,6 @@
 # Garagem SaaS
 
-Clonado a partir do `abyo-platform` (mesma stack/arquitetura, domínio de negócio diferente — ver `BRIEFING.md`). Ver `CLAUDE.md` para contexto completo do domínio/stack. Este README cobre só o essencial pra rodar local e fazer deploy na Cloudflare.
+SaaS de gestão para oficinas mecânicas. Ver `CLAUDE.md` para contexto completo do domínio/stack. Este README cobre só o essencial pra rodar local e fazer deploy na Cloudflare.
 
 ## Requisitos
 
@@ -64,7 +64,6 @@ Segredos nunca vão em texto plano no `wrangler.jsonc`/`wrangler.preview.jsonc` 
 ```bash
 wrangler secret put DATABASE_URL
 wrangler secret put BETTER_AUTH_SECRET
-wrangler secret put LICENSE_KEY
 wrangler secret put GATEWAY_CREDENTIALS_KEY
 wrangler secret put S3_BUCKET
 wrangler secret put S3_REGION
@@ -76,14 +75,13 @@ wrangler secret put RESEND_FROM_EMAIL
 
 `BETTER_AUTH_URL` não é secret — configurar como `vars` no `wrangler.jsonc` (domínio da instalação em produção).
 
-`GATEWAY_CREDENTIALS_KEY` é uma chave simétrica gerada por essa instalação (32 bytes, base64 — ex. `openssl rand -base64 32`), usada só pra cifrar as credenciais de gateway de pagamento salvas no banco. Gateway de pagamento (Woovi, Asaas, ...) não usa mais secret nenhum aqui — configura-se pela tela `/integracoes` depois do deploy (ver seção "Gateways de pagamento" no `CLAUDE.md`).
+`GATEWAY_CREDENTIALS_KEY` é uma chave simétrica gerada por essa instalação (32 bytes, base64 — ex. `openssl rand -base64 32`), usada só pra cifrar as credenciais de provider de WhatsApp salvas no banco. Provider de WhatsApp (Meta Cloud API, Evolution API) não usa mais secret nenhum aqui — configura-se pela tela `/integracoes` depois do deploy (ver seção "WhatsApp plugável" no `CLAUDE.md`).
 
 ### Preview (aponta pro `wrangler.preview.jsonc` via `-c`)
 
 ```bash
 wrangler secret put DATABASE_URL -c wrangler.preview.jsonc
 wrangler secret put BETTER_AUTH_SECRET -c wrangler.preview.jsonc
-wrangler secret put LICENSE_KEY -c wrangler.preview.jsonc
 wrangler secret put GATEWAY_CREDENTIALS_KEY -c wrangler.preview.jsonc
 wrangler secret put S3_BUCKET -c wrangler.preview.jsonc
 wrangler secret put S3_REGION -c wrangler.preview.jsonc

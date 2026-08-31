@@ -15,10 +15,17 @@ export const listSeats = createServerFn({ method: "GET" })
 				banned: schema.user.banned,
 				roleId: schema.user.roleId,
 				roleName: schema.role.name,
+				funcionarioId: schema.funcionario.id,
+				salarioFixoCentavos: schema.funcionario.salarioFixoCentavos,
+				valorHoraCentavos: schema.funcionario.valorHoraCentavos,
 				createdAt: schema.user.createdAt,
 			})
 			.from(schema.user)
 			.leftJoin(schema.role, eq(schema.user.roleId, schema.role.id))
+			.leftJoin(
+				schema.funcionario,
+				eq(schema.funcionario.userId, schema.user.id),
+			)
 			.where(eq(schema.user.accountType, "seat"))
 			.orderBy(asc(schema.user.createdAt));
 
