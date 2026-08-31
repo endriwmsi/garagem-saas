@@ -1,1 +1,0 @@
-ALTER TABLE "video_aula" ADD COLUMN "seat_only" boolean DEFAULT false NOT NULL;

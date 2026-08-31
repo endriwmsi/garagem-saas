@@ -1,2 +1,0 @@
-ALTER TABLE "subscription" ADD COLUMN "upfront_pix_charge_id" text;--> statement-breakpoint
-ALTER TABLE "subscription" ADD CONSTRAINT "subscription_upfront_pix_charge_id_pix_charge_id_fk" FOREIGN KEY ("upfront_pix_charge_id") REFERENCES "public"."pix_charge"("id") ON DELETE no action ON UPDATE no action;

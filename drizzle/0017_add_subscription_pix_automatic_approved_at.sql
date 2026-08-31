@@ -1,1 +1,0 @@
-ALTER TABLE "subscription" ADD COLUMN "pix_automatic_approved_at" timestamp with time zone;

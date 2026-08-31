@@ -1,1 +1,0 @@
-ALTER TABLE "services" ADD COLUMN "warning_message" text;
