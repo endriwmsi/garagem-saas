@@ -33,6 +33,7 @@ import { Route as dashboardGerenciarVeiculosIndexRouteImport } from './routes/(d
 import { Route as dashboardIntegracoesIndexRouteImport } from './routes/(dashboard)/integracoes/index'
 import { Route as dashboardPainelMecanicosIndexRouteImport } from './routes/(dashboard)/painel-mecanicos/index'
 import { Route as publicChangelogIndexRouteImport } from './routes/(public)/changelog/index'
+import { Route as publicDocsIndexRouteImport } from './routes/(public)/docs/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as dashboardGerenciarClientesClienteIdIndexRouteImport } from './routes/(dashboard)/gerenciar-clientes/$clienteId/index'
 import { Route as dashboardGerenciarClientesNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-clientes/novo/index'
@@ -46,6 +47,7 @@ import { Route as dashboardGerenciarVeiculosVeiculoIdIndexRouteImport } from './
 import { Route as dashboardGerenciarVeiculosNovoIndexRouteImport } from './routes/(dashboard)/gerenciar-veiculos/novo/index'
 import { Route as dashboardIntegracoesIntegrationIdIndexRouteImport } from './routes/(dashboard)/integracoes/$integrationId/index'
 import { Route as publicConviteTokenIndexRouteImport } from './routes/(public)/convite/$token/index'
+import { Route as publicDocsRawIndexRouteImport } from './routes/(public)/docs/raw/index'
 import { Route as dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRouteImport } from './routes/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -180,6 +182,11 @@ const publicChangelogIndexRoute = publicChangelogIndexRouteImport.update({
   path: '/changelog/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const publicDocsIndexRoute = publicDocsIndexRouteImport.update({
+  id: '/(public)/docs/',
+  path: '/docs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -256,6 +263,11 @@ const publicConviteTokenIndexRoute = publicConviteTokenIndexRouteImport.update({
   path: '/convite/$token/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const publicDocsRawIndexRoute = publicDocsRawIndexRouteImport.update({
+  id: '/(public)/docs/raw/',
+  path: '/docs/raw/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute =
   dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRouteImport.update({
     id: '/gerenciar-ordens-servico/$ordemServicoId/imprimir/',
@@ -287,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/integracoes/': typeof dashboardIntegracoesIndexRoute
   '/painel-mecanicos/': typeof dashboardPainelMecanicosIndexRoute
   '/changelog/': typeof publicChangelogIndexRoute
+  '/docs/': typeof publicDocsIndexRoute
   '/gerenciar-clientes/$clienteId/': typeof dashboardGerenciarClientesClienteIdIndexRoute
   '/gerenciar-clientes/novo/': typeof dashboardGerenciarClientesNovoIndexRoute
   '/gerenciar-ordens-servico/$ordemServicoId/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
@@ -299,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/gerenciar-veiculos/novo/': typeof dashboardGerenciarVeiculosNovoIndexRoute
   '/integracoes/$integrationId/': typeof dashboardIntegracoesIntegrationIdIndexRoute
   '/convite/$token/': typeof publicConviteTokenIndexRoute
+  '/docs/raw/': typeof publicDocsRawIndexRoute
   '/gerenciar-ordens-servico/$ordemServicoId/imprimir/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 export interface FileRoutesByTo {
@@ -325,6 +339,7 @@ export interface FileRoutesByTo {
   '/integracoes': typeof dashboardIntegracoesIndexRoute
   '/painel-mecanicos': typeof dashboardPainelMecanicosIndexRoute
   '/changelog': typeof publicChangelogIndexRoute
+  '/docs': typeof publicDocsIndexRoute
   '/gerenciar-clientes/$clienteId': typeof dashboardGerenciarClientesClienteIdIndexRoute
   '/gerenciar-clientes/novo': typeof dashboardGerenciarClientesNovoIndexRoute
   '/gerenciar-ordens-servico/$ordemServicoId': typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
@@ -337,6 +352,7 @@ export interface FileRoutesByTo {
   '/gerenciar-veiculos/novo': typeof dashboardGerenciarVeiculosNovoIndexRoute
   '/integracoes/$integrationId': typeof dashboardIntegracoesIntegrationIdIndexRoute
   '/convite/$token': typeof publicConviteTokenIndexRoute
+  '/docs/raw': typeof publicDocsRawIndexRoute
   '/gerenciar-ordens-servico/$ordemServicoId/imprimir': typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 export interface FileRoutesById {
@@ -366,6 +382,7 @@ export interface FileRoutesById {
   '/(dashboard)/integracoes/': typeof dashboardIntegracoesIndexRoute
   '/(dashboard)/painel-mecanicos/': typeof dashboardPainelMecanicosIndexRoute
   '/(public)/changelog/': typeof publicChangelogIndexRoute
+  '/(public)/docs/': typeof publicDocsIndexRoute
   '/(dashboard)/gerenciar-clientes/$clienteId/': typeof dashboardGerenciarClientesClienteIdIndexRoute
   '/(dashboard)/gerenciar-clientes/novo/': typeof dashboardGerenciarClientesNovoIndexRoute
   '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdIndexRoute
@@ -378,6 +395,7 @@ export interface FileRoutesById {
   '/(dashboard)/gerenciar-veiculos/novo/': typeof dashboardGerenciarVeiculosNovoIndexRoute
   '/(dashboard)/integracoes/$integrationId/': typeof dashboardIntegracoesIntegrationIdIndexRoute
   '/(public)/convite/$token/': typeof publicConviteTokenIndexRoute
+  '/(public)/docs/raw/': typeof publicDocsRawIndexRoute
   '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/': typeof dashboardGerenciarOrdensServicoOrdemServicoIdImprimirIndexRoute
 }
 export interface FileRouteTypes {
@@ -406,6 +424,7 @@ export interface FileRouteTypes {
     | '/integracoes/'
     | '/painel-mecanicos/'
     | '/changelog/'
+    | '/docs/'
     | '/gerenciar-clientes/$clienteId/'
     | '/gerenciar-clientes/novo/'
     | '/gerenciar-ordens-servico/$ordemServicoId/'
@@ -418,6 +437,7 @@ export interface FileRouteTypes {
     | '/gerenciar-veiculos/novo/'
     | '/integracoes/$integrationId/'
     | '/convite/$token/'
+    | '/docs/raw/'
     | '/gerenciar-ordens-servico/$ordemServicoId/imprimir/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -444,6 +464,7 @@ export interface FileRouteTypes {
     | '/integracoes'
     | '/painel-mecanicos'
     | '/changelog'
+    | '/docs'
     | '/gerenciar-clientes/$clienteId'
     | '/gerenciar-clientes/novo'
     | '/gerenciar-ordens-servico/$ordemServicoId'
@@ -456,6 +477,7 @@ export interface FileRouteTypes {
     | '/gerenciar-veiculos/novo'
     | '/integracoes/$integrationId'
     | '/convite/$token'
+    | '/docs/raw'
     | '/gerenciar-ordens-servico/$ordemServicoId/imprimir'
   id:
     | '__root__'
@@ -484,6 +506,7 @@ export interface FileRouteTypes {
     | '/(dashboard)/integracoes/'
     | '/(dashboard)/painel-mecanicos/'
     | '/(public)/changelog/'
+    | '/(public)/docs/'
     | '/(dashboard)/gerenciar-clientes/$clienteId/'
     | '/(dashboard)/gerenciar-clientes/novo/'
     | '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/'
@@ -496,6 +519,7 @@ export interface FileRouteTypes {
     | '/(dashboard)/gerenciar-veiculos/novo/'
     | '/(dashboard)/integracoes/$integrationId/'
     | '/(public)/convite/$token/'
+    | '/(public)/docs/raw/'
     | '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/'
   fileRoutesById: FileRoutesById
 }
@@ -506,7 +530,9 @@ export interface RootRouteChildren {
   SetupIndexRoute: typeof SetupIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   publicChangelogIndexRoute: typeof publicChangelogIndexRoute
+  publicDocsIndexRoute: typeof publicDocsIndexRoute
   publicConviteTokenIndexRoute: typeof publicConviteTokenIndexRoute
+  publicDocsRawIndexRoute: typeof publicDocsRawIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -679,6 +705,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicChangelogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(public)/docs/': {
+      id: '/(public)/docs/'
+      path: '/docs'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof publicDocsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -768,6 +801,13 @@ declare module '@tanstack/react-router' {
       path: '/convite/$token'
       fullPath: '/convite/$token/'
       preLoaderRoute: typeof publicConviteTokenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/docs/raw/': {
+      id: '/(public)/docs/raw/'
+      path: '/docs/raw'
+      fullPath: '/docs/raw/'
+      preLoaderRoute: typeof publicDocsRawIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(dashboard)/gerenciar-ordens-servico/$ordemServicoId/imprimir/': {
@@ -882,7 +922,9 @@ const rootRouteChildren: RootRouteChildren = {
   SetupIndexRoute: SetupIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   publicChangelogIndexRoute: publicChangelogIndexRoute,
+  publicDocsIndexRoute: publicDocsIndexRoute,
   publicConviteTokenIndexRoute: publicConviteTokenIndexRoute,
+  publicDocsRawIndexRoute: publicDocsRawIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
